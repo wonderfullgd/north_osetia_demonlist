@@ -314,25 +314,31 @@ function fromHex(v) {
     }
 }
 
-function applyHex(hex) {document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38');
-localStorage.setItem('alania_color', hex);
+function applyHex(hex) {
+    document.documentElement.style.setProperty('--acc', hex);
+    document.documentElement.style.setProperty('--o1', hex + '55');
+    document.documentElement.style.setProperty('--o2', hex + '38');
+    localStorage.setItem('alania_color', hex);
 }
+
 function sendRec() {
-const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value;
-if (!n || !l) return alert('Впиши ник и уровень!');
-const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
-window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
+    const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value;
+    if (!n || !l) return alert('Впиши ник и уровень!');
+    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
+    window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
 }
+
 if (localStorage.getItem('alania_perf') === '1') { document.body.classList.add('perf'); updatePerfBtn(true); }
 updateCatsBtn();
 updateMiku();
 const savedColor = localStorage.getItem('alania_color'), savedPreset = localStorage.getItem('alania_preset');
 if (savedColor) { document.getElementById('hex-in').value = savedColor; fromHex(savedColor); }
 else if (savedPreset && ths[savedPreset]) {
-const [b, a, o1, o2] = ths[savedPreset];
-document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a);
-document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2);
+    const [b, a, o1, o2] = ths[savedPreset];
+    document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a);
+    document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2);
 }
+
 initProf();
 draw();
 drawLb();
@@ -340,7 +346,4 @@ setTimeout(spawnCat, 800);
 </script>
 </body>
     </html>
-        
-
-        
         
