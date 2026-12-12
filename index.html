@@ -216,6 +216,8 @@ function th(k) {
     document.documentElement.style.setProperty('--acc', a);
     document.documentElement.style.setProperty('--o1', o1);
     document.documentElement.style.setProperty('--o2', o2);
+    localStorage.setItem('alania_preset', k);
+    localStorage.removeItem('alania_color');
     seq.push(k);
     if (seq.length > 6) seq.shift();
     if (seq.length === 6 && seq[0] === seq[1] && seq[2] === seq[3] && seq[4] === seq[5] && new Set(seq).size === 3) {
@@ -224,6 +226,7 @@ function th(k) {
         setTimeout(() => { document.getElementById('scare-overlay').style.display = 'block'; }, 350);
     }
 }
+
 function fromRgb() {
     const r = +document.getElementById('r-sl').value;
     const g = +document.getElementById('g-sl').value;
@@ -258,7 +261,7 @@ function applyHex(hex) {
     document.documentElement.style.setProperty('--o2', hex + '38');
     localStorage.setItem('alania_color', hex);
 }
-    
+
 function sendRec() {
     const n = document.getElementById('s-nick').value;
     const l = document.getElementById('s-lvl').value;
@@ -266,6 +269,19 @@ function sendRec() {
     if (!n || !l) return alert('Впиши ник и уровень!');
     const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
     window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
+}
+
+const savedColor = localStorage.getItem('alania_color');
+const savedPreset = localStorage.getItem('alania_preset');
+if (savedColor) {
+    document.getElementById('hex-in').value = savedColor;
+    fromHex(savedColor);
+} else if (savedPreset && ths[savedPreset]) {
+    const [b, a, o1, o2] = ths[savedPreset];
+    document.documentElement.style.setProperty('--bg', b);
+    document.documentElement.style.setProperty('--acc', a);
+    document.documentElement.style.setProperty('--o1', o1);
+    document.documentElement.style.setProperty('--o2', o2);
 }
 
 draw();
