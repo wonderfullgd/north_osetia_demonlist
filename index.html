@@ -144,29 +144,30 @@
       const rank = idx + 1;
       const pts = calcPoints(rank);
       if (!lvl.name.toLowerCase().includes(q) && !lvl.records.some(r => r.player.toLowerCase().includes(q))) return;
-      const recordsHtml = lvl.records.map(r => `
-        <div class="victor-item">
-          <span><b>${r.player}</b> — ${r.percent} <small>(${r.device}${r.note ? " • " + r.note : ""})</small></span>
-          <a href="${r.video}" target="_blank" onclick="event.stopPropagation()">Видео ↗</a>
-        </div>`).join("");
+      const recordsHtml = lvl.records.map(r =>
+        '<div class="victor-item">' +
+          '<span><b>' + r.player + '</b> — ' + r.percent + ' <small>(' + r.device + (r.note ? ' • ' + r.note : '') + ')</small></span>' +
+          '<a href="' + r.video + '" target="_blank" onclick="event.stopPropagation()">Видео ↗</a>' +
+        '</div>'
+      ).join("");
       const card = document.createElement("div");
       card.className = "card";
       card.onclick = () => card.classList.toggle("open");
-      card.innerHTML = `
-        <div class="level-row">
-          <div class="rank ${rank === 1 ? 'top1' : ''}">#${rank}</div>
-          <div class="lvl-info">
-            <div class="lvl-title">${lvl.name}</div>
-            <div class="lvl-creator">by ${lvl.creator} • ID: ${lvl.id}</div>
-            <div class="tags">
-              <span class="tag green">1st: ${lvl.firstVictor}</span>
-              <span class="tag cyan">${lvl.difficulty}</span>
-              <span class="tag">Рекордов: ${lvl.records.length}</span>
-            </div>
-          </div>
-          <div class="pts"><div class="pts-val">${pts}</div><div class="pts-lbl">pts</div></div>
-        </div>
-        <div class="victors">${recordsHtml}</div>`;
+      card.innerHTML =
+        '<div class="level-row">' +
+          '<div class="rank ' + (rank === 1 ? 'top1' : '') + '">#' + rank + '</div>' +
+          '<div class="lvl-info">' +
+            '<div class="lvl-title">' + lvl.name + '</div>' +
+            '<div class="lvl-creator">by ' + lvl.creator + ' • ID: ' + lvl.id + '</div>' +
+            '<div class="tags">' +
+              '<span class="tag green">1st: ' + lvl.firstVictor + '</span>' +
+              '<span class="tag cyan">' + lvl.difficulty + '</span>' +
+              '<span class="tag">Рекордов: ' + lvl.records.length + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pts"><div class="pts-val">' + pts + '</div><div class="pts-lbl">pts</div></div>' +
+        '</div>' +
+        '<div class="victors">' + recordsHtml + '</div>';
       box.appendChild(card);
     });
   }
@@ -181,13 +182,9 @@
       });
     });
     const sorted = Object.entries(scores).sort((a, b) => b[1].pts - a[1].pts);
-    document.getElementById("leaderboardContainer").innerHTML = sorted.map(([name, data], i) => `
-      <div class="card lb-row">
-        <div class="lb-left">
-          <div class="rank ${i === 0 ? 'top1' : ''}">#${i + 1}</div>
-          <div>
-            <div style="font-weight:700; font-size:16px;">${name}</div>
-            <div class="lb-hardest">Хардест: <b>${data.hardest}</b> • ${data.device}</div>
-          </div>
-        </div>
-        
+    document.getElementById("leaderboardContainer").innerHTML = sorted.map(([name, data], i) =>
+      '<div class="card lb-row">' +
+        '<div class="lb-left">' +
+          '<div class="rank ' + (i === 0 ? 'top1' : '') + '">#' + (i + 1) + '</div>' +
+          '<div>' +
+            '<div style="font-weight:700; font-size:16px;">' + name + '</div>' +
