@@ -253,6 +253,11 @@ function fromHex(v) {
 }
 
  applyHex(hex) {
+     function applyHex(hex) {
+    document.documentElement.style.setProperty('--acc', hex);
+    document.documentElement.style.setProperty('--o1', hex + '55');
+     }
+     
     function applyHex(hex) {
     document.documentElement.style.setProperty('--acc', hex);
     document.documentElement.style.setProperty('--o1', hex + '55');
