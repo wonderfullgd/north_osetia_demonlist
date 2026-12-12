@@ -29,11 +29,11 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .tab.act { display: block; }
 @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes popIn { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-.card { padding: 14px 16px; margin-bottom: 14px; cursor: pointer; animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; }
+    .card { padding: 14px 16px; margin-bottom: 14px; cursor: pointer; animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; }
 .card.tap { transform: scale(0.95); }
 .card.open { border-color: var(--acc); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+.thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
 .av-pic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
 .av-pic img { width: 100%; height: 100%; object-fit: cover; }
 .rk { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 32px; }
@@ -56,12 +56,9 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .shake { animation: hardShake 0.14s infinite; }
 .cat-jump { position: fixed; bottom: -60px; font-size: 2.3rem; pointer-events: none; z-index: 900; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); animation: catHop 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) forwards; }
 @keyframes catHop { 0% { transform: translateY(0) rotate(-12deg) scale(0.85); opacity: 0; } 15% { opacity: 1; } 50% { transform: translateY(-135px) rotate(10deg) scale(1.1); } 85% { opacity: 1; } 100% { transform: translateY(15px) rotate(22deg) scale(0.9); opacity: 0; } }
-
-/* Хацунэ Мику на фоне */
 #miku-bg { position: fixed; right: -15px; bottom: 0; height: 74vh; max-height: 540px; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(30px); transition: opacity 0.45s ease, transform 0.45s ease; filter: drop-shadow(0 0 25px rgba(57, 197, 187, 0.45)); animation: mikuSway 5s ease-in-out infinite alternate; }
 #miku-bg.show { opacity: 0.42; transform: translateX(0); }
 @keyframes mikuSway { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-10px) rotate(1.5deg); } }
-
 body.perf .orbs, body.perf .cat-jump, body.perf #miku-bg { display: none !important; }
 body.perf .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(22, 24, 34, 0.92) !important; box-shadow: none !important; }
 body.perf .card { animation: none !important; }
@@ -108,8 +105,8 @@ body.perf .card { animation: none !important; }
                 </label>
                 <button class="tbtn" onclick="clearAv()" style="padding:12px 14px;" title="Удалить фото">✕</button>
             </div>
-        </div>
-        <div class="glass box" style="display:flex;flex-direction:column;gap:14px;">
+    </div>
+            <div class="glass box" style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
                 <div>
                     <div style="font-weight:800;font-size:0.95rem;">⚡ Режим производительности</div>
@@ -132,18 +129,80 @@ body.perf .card { animation: none !important; }
                 <button class="tbtn" id="miku-btn" onclick="toggleMiku()" style="min-width:95px;">Выкл</button>
             </div>
         </div>
-        let mikuOn = localStorage.getItem('alania_miku') === '1';
+        <div class="glass box">
+            <h3>Темы жидкого стекла</h3>
+            <div class="grid">
+                <button class="tbtn" onclick="th('purp')">Neon Purple</button>
+                <button class="tbtn" onclick="th('alan')">Алания</button>
+                <button class="tbtn" onclick="th('gold')">Global Gold</button>
+            </div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <span style="font-size:0.85rem;font-weight:700;">Свой RGB / HEX цвет:</span>
+                    <input type="text" id="hex-in" value="#a855f7" maxlength="7" oninput="fromHex(this.value)" style="width:95px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);color:#fff;font-weight:700;text-align:center;text-transform:uppercase;outline:none;">
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:0.8rem;font-weight:700;">
+                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#ff5555;">R</span><input type="range" id="r-sl" min="0" max="255" value="168" oninput="fromRgb()" style="flex:1;accent-color:#ff5555;"><span id="r-v" style="width:28px;text-align:right;">168</span></label>
+                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#55ff55;">G</span><input type="range" id="g-sl" min="0" max="255" value="85" oninput="fromRgb()" style="flex:1;accent-color:#55ff55;"><span id="g-v" style="width:28px;text-align:right;">85</span></label>
+                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#5599ff;">B</span><input type="range" id="b-sl" min="0" max="255" value="247" oninput="fromRgb()" style="flex:1;accent-color:#5599ff;"><span id="b-v" style="width:28px;text-align:right;">247</span></label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="scare-overlay" style="position:fixed;inset:0;background:#1a0000;z-index:9999;display:none;" onclick="this.style.display='none';document.body.classList.remove('shake');">
+    <img src="screamer.png" style="width:100vw;height:100vh;object-fit:cover;">
+</div>
+<script>
+    const data = [
+    { rank: 1, name: "The Golden", id: "60978746", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
+    { rank: 2, name: "Sweater Weather", id: "66611134", creator: "velyn", pts: 880, img: "sw.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
+    { rank: 3, name: "Nine Circles", id: "4284013", creator: "Zobros", pts: 784.58, img: "nc.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
+    { rank: 4, name: "The Nightmare", id: "13519", creator: "Jax", pts: 520, img: "tn.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
+    { rank: 5, name: "Platinum Adventure", id: "5904109", creator: "Jerry Bronze V", pts: 480, img: "pa.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
+    { rank: 6, name: "Verity in GD", id: "149730885", creator: "0004484", pts: 440, img: "verity.png", recs: [{ user: "mitromchik", pct: 100, hz: "60 FPS" }] }
+];
+
+function copyText(e, text, btn, doneTxt) {
+    e.stopPropagation();
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const old = btn.innerText;
+    btn.innerText = doneTxt || 'Скопировано ✓';
+    setTimeout(() => { btn.innerText = old; }, 1500);
+}
+
+function add3d(el, rx, ry) {
+    const tilt = e => {
+        const r = el.getBoundingClientRect();
+        const p = e.touches ? e.touches[0] : e;
+        const nx = ((p.clientX - r.left) / r.width) * 2 - 1;
+        const ny = ((p.clientY - r.top) / r.height) * 2 - 1;
+        el.style.transform = `perspective(500px) rotateX(${(-ny * rx).toFixed(1)}deg) rotateY(${(nx * ry).toFixed(1)}deg) scale(0.95)`;
+    };
+    const reset = () => { el.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale(1)'; };
+    el.addEventListener('touchstart', tilt, { passive: true });
+    el.addEventListener('touchmove', tilt, { passive: true });
+    el.addEventListener('touchend', reset);
+    el.addEventListener('mousedown', tilt);
+    el.addEventListener('mouseup', reset);
+    el.addEventListener('mouseleave', reset);
+}
+add3d(document.getElementById('top-hdr'), 10, 14);
+document.querySelectorAll('nav button').forEach(b => add3d(b, 14, 18));
+
+let mikuOn = localStorage.getItem('alania_miku') === '1';
 function updateMiku() {
     const img = document.getElementById('miku-bg');
     const b = document.getElementById('miku-btn');
     if (img) img.classList.toggle('show', mikuOn);
     if (b) { b.innerText = mikuOn ? 'Вкл 🎤' : 'Выкл'; b.style.background = mikuOn ? '#39c5bb' : 'rgba(255,255,255,0.08)'; }
 }
-function toggleMiku() {
-    mikuOn = !mikuOn;
-    localStorage.setItem('alania_miku', mikuOn ? '1' : '0');
-    updateMiku();
-}
+function toggleMiku() { mikuOn = !mikuOn; localStorage.setItem('alania_miku', mikuOn ? '1' : '0'); updateMiku(); }
 
 let catsOn = localStorage.getItem('alania_cats') !== '0';
 const catEmojis = ['🐱', '🐈', '🐈‍⬛', '😸', '😼'];
@@ -153,12 +212,7 @@ function updateCatsBtn() {
     b.innerText = catsOn ? 'Вкл 🐱' : 'Выкл';
     b.style.background = catsOn ? 'var(--acc)' : 'rgba(255,255,255,0.08)';
 }
-function toggleCats() {
-    catsOn = !catsOn;
-    localStorage.setItem('alania_cats', catsOn ? '1' : '0');
-    updateCatsBtn();
-    if (catsOn) spawnCat();
-}
+function toggleCats() { catsOn = !catsOn; localStorage.setItem('alania_cats', catsOn ? '1' : '0'); updateCatsBtn(); if (catsOn) spawnCat(); }
 function spawnCat() {
     if (!catsOn || document.body.classList.contains('perf')) return;
     const c = document.createElement('div');
@@ -169,35 +223,24 @@ function spawnCat() {
     setTimeout(() => c.remove(), 1600);
 }
 setInterval(() => { if (Math.random() > 0.35) spawnCat(); }, 3200);
-
-let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","img":""}');
+    let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","img":""}');
 function initProf() {
     document.getElementById('p-nick').value = prof.nick || '';
     if (prof.nick) document.getElementById('s-nick').value = prof.nick;
     const prev = document.getElementById('prev-av');
     prev.innerHTML = prof.img ? '<img src="' + prof.img + '">' : (prof.nick.toLowerCase() === 'wonderfullll' ? '👑' : '🎮');
 }
-function saveProf() {
-    prof.nick = document.getElementById('p-nick').value.trim();
-    localStorage.setItem('alania_prof', JSON.stringify(prof));
-    if (prof.nick) document.getElementById('s-nick').value = prof.nick;
-    initProf();
-    drawLb();
-}
+function saveProf() { prof.nick = document.getElementById('p-nick').value.trim(); localStorage.setItem('alania_prof', JSON.stringify(prof)); if (prof.nick) document.getElementById('s-nick').value = prof.nick; initProf(); drawLb(); }
 function uploadAv(input) {
-    const file = input.files[0];
-    if (!file) return;
+    const file = input.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = e => {
         const img = new Image();
         img.onload = () => {
-            const c = document.createElement('canvas');
-            c.width = 150; c.height = 150;
-            const ctx = c.getContext('2d');
-            const min = Math.min(img.width, img.height);
+            const c = document.createElement('canvas'); c.width = 150; c.height = 150;
+            const ctx = c.getContext('2d'); const min = Math.min(img.width, img.height);
             ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 150, 150);
-            prof.img = c.toDataURL('image/jpeg', 0.82);
-            saveProf();
+            prof.img = c.toDataURL('image/jpeg', 0.82); saveProf();
         };
         img.src = e.target.result;
     };
@@ -205,31 +248,17 @@ function uploadAv(input) {
 }
 function clearAv() { prof.img = ''; saveProf(); }
 
-function togglePerf() {
-    const on = document.body.classList.toggle('perf');
-    localStorage.setItem('alania_perf', on ? '1' : '0');
-    updatePerfBtn(on);
-}
-function updatePerfBtn(on) {
-    const b = document.getElementById('perf-btn');
-    if (!b) return;
-    b.innerText = on ? 'Вкл ⚡' : 'Выкл';
-    b.style.background = on ? 'var(--acc)' : 'rgba(255,255,255,0.08)';
-}
+function togglePerf() { const on = document.body.classList.toggle('perf'); localStorage.setItem('alania_perf', on ? '1' : '0'); updatePerfBtn(on); }
+function updatePerfBtn(on) { const b = document.getElementById('perf-btn'); if (!b) return; b.innerText = on ? 'Вкл ⚡' : 'Выкл'; b.style.background = on ? 'var(--acc)' : 'rgba(255,255,255,0.08)'; }
 
 function draw() {
-    const s = document.getElementById('q').value.toLowerCase();
-    const box = document.getElementById('lbox');
-    box.innerHTML = '';
+    const s = document.getElementById('q').value.toLowerCase(); const box = document.getElementById('lbox'); box.innerHTML = '';
     data.forEach((l, i) => {
         const first = l.recs[0] ? l.recs[0].user : 'Нет';
         if (!l.name.toLowerCase().includes(s) && !first.toLowerCase().includes(s)) return;
         const pic = l.img ? '<img class="thumb" src="' + l.img + '">' : '';
-        let rList = '';
-        l.recs.forEach(r => { rList += '<div class="ritem"><b>' + r.user + '</b><span>' + r.pct + '% • ' + r.hz + '</span></div>'; });
-        const card = document.createElement('div');
-        card.className = 'glass card';
-        card.style.animationDelay = (i * 0.09) + 's';
+        let rList = ''; l.recs.forEach(r => { rList += '<div class="ritem"><b>' + r.user + '</b><span>' + r.pct + '% • ' + r.hz + '</span></div>'; });
+        const card = document.createElement('div'); card.className = 'glass card'; card.style.animationDelay = (i * 0.09) + 's';
         card.ontouchstart = card.onmousedown = () => card.classList.add('tap');
         card.ontouchend = card.onmouseup = card.onmouseleave = () => card.classList.remove('tap');
         card.onclick = () => card.classList.toggle('open');
@@ -240,33 +269,19 @@ function draw() {
 
 function drawLb() {
     const players = {};
-    data.forEach(l => {
-        l.recs.forEach(r => {
-            if (r.pct === 100) {
-                if (!players[r.user]) players[r.user] = { pts: 0, wins: [] };
-                players[r.user].pts += l.pts;
-                players[r.user].wins.push({ rank: l.rank, name: l.name, pts: l.pts, hz: r.hz });
-            }
-        });
-    });
-    const box = document.getElementById('pbox');
-    box.innerHTML = '';
+    data.forEach(l => l.recs.forEach(r => { if (r.pct === 100) { if (!players[r.user]) players[r.user] = { pts: 0, wins: [] }; players[r.user].pts += l.pts; players[r.user].wins.push({ rank: l.rank, name: l.name, pts: l.pts, hz: r.hz }); } }));
+    const box = document.getElementById('pbox'); box.innerHTML = '';
     Object.entries(players).sort((a, b) => b[1].pts - a[1].pts).forEach(([u, info], i) => {
-        info.wins.sort((a, b) => a.rank - b.rank);
-        const hardest = info.wins[0];
-        const totalPts = Number(info.pts.toFixed(2));
+        info.wins.sort((a, b) => a.rank - b.rank); const hardest = info.wins[0]; const totalPts = Number(info.pts.toFixed(2));
         const isMe = prof.nick && prof.nick.toLowerCase() === u.toLowerCase();
         let avHtml = '<div class="av-pic">' + (isMe && prof.img ? '<img src="' + prof.img + '">' : (u === 'Wonderfullll' ? '👑' : '🎮')) + '</div>';
         let badges = '';
         if (u === 'Wonderfullll') badges += '<span class="badge gold">👑 Создатель</span>';
         if (i === 0) badges += '<span class="badge gold">🥇 Топ-1</span>';
         if (info.wins.length >= 3) badges += '<span class="badge">🔥 Гринд-машина</span>';
-        let winsHtml = '';
-        info.wins.forEach(w => { winsHtml += '<div class="ritem"><span><b style="color:var(--gold);margin-right:6px;">#' + w.rank + '</b>' + w.name + '</span><span>' + w.hz + ' • ' + w.pts + ' pts</span></div>'; });
+        let winsHtml = ''; info.wins.forEach(w => { winsHtml += '<div class="ritem"><span><b style="color:var(--gold);margin-right:6px;">#' + w.rank + '</b>' + w.name + '</span><span>' + w.hz + ' • ' + w.pts + ' pts</span></div>'; });
         const shareStr = '🏆 ALANIA DEMONLIST | Игрок: ' + u + ' — Место #' + (i + 1) + ' (' + totalPts + ' pts) | Хардест: ' + hardest.name + ' (' + hardest.hz + ')';
-        const card = document.createElement('div');
-        card.className = 'glass card';
-        card.style.animationDelay = (i * 0.09) + 's';
+        const card = document.createElement('div'); card.className = 'glass card'; card.style.animationDelay = (i * 0.09) + 's';
         card.ontouchstart = card.onmousedown = () => card.classList.add('tap');
         card.ontouchend = card.onmouseup = card.onmouseleave = () => card.classList.remove('tap');
         card.onclick = () => card.classList.toggle('open');
@@ -275,75 +290,26 @@ function drawLb() {
     });
 }
 
-function go(id, b) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
-    document.querySelectorAll('nav button, .t-pill').forEach(x => x.classList.remove('act'));
-    document.getElementById('t-' + id).classList.add('act');
-    if (b) b.classList.add('act');
-}
-
+function go(id, b) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('act')); document.querySelectorAll('nav button, .t-pill').forEach(x => x.classList.remove('act')); document.getElementById('t-' + id).classList.add('act'); if (b) b.classList.add('act'); }
 const ths = { purp: ['#08090d', '#a855f7', 'rgba(168,85,247,0.35)', 'rgba(255,170,0,0.25)'], alan: ['#11090b', '#ef4444', 'rgba(255,255,255,0.22)', 'rgba(239,68,68,0.35)'], gold: ['#0b0c10', '#ffaa00', 'rgba(255,170,0,0.3)', 'rgba(234,88,12,0.22)'] };
 let seq = [];
 function th(k) {
-    const [b, a, o1, o2] = ths[k];
-    document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a);
-    document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2);
-    localStorage.setItem('alania_preset', k); localStorage.removeItem('alania_color');
-    seq.push(k);
-    if (seq.length > 6) seq.shift();
-    if (seq.length === 6 && seq[0] === seq[1] && seq[2] === seq[3] && seq[4] === seq[5] && new Set(seq).size === 3) {
-        seq = []; document.body.classList.add('shake');
-        setTimeout(() => { document.getElementById('scare-overlay').style.display = 'block'; }, 350);
-    }
+    const [b, a, o1, o2] = ths[k]; document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2);
+    localStorage.setItem('alania_preset', k); localStorage.removeItem('alania_color'); seq.push(k); if (seq.length > 6) seq.shift();
+    if (seq.length === 6 && seq[0] === seq[1] && seq[2] === seq[3] && seq[4] === seq[5] && new Set(seq).size === 3) { seq = []; document.body.classList.add('shake'); setTimeout(() => { document.getElementById('scare-overlay').style.display = 'block'; }, 350); }
 }
-
-function fromRgb() {
-    const r = +document.getElementById('r-sl').value, g = +document.getElementById('g-sl').value, b = +document.getElementById('b-sl').value;
-    document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b;
-    const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-    document.getElementById('hex-in').value = hex; applyHex(hex);
-}
-
-function fromHex(v) {
-    if (!v.startsWith('#')) v = '#' + v;
-    if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
-        const r = parseInt(v.slice(1, 3), 16), g = parseInt(v.slice(3, 5), 16), b = parseInt(v.slice(5, 7), 16);
-        document.getElementById('r-sl').value = r; document.getElementById('g-sl').value = g; document.getElementById('b-sl').value = b;
-        document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b;
-        applyHex(v);
-    }
-}
-
-function applyHex(hex) {
-    document.documentElement.style.setProperty('--acc', hex);
-    document.documentElement.style.setProperty('--o1', hex + '55');
-    document.documentElement.style.setProperty('--o2', hex + '38');
-    localStorage.setItem('alania_color', hex);
-}
-
-function sendRec() {
-    const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value;
-    if (!n || !l) return alert('Впиши ник и уровень!');
-    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
-    window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
-}
+function fromRgb() { const r = +document.getElementById('r-sl').value, g = +document.getElementById('g-sl').value, b = +document.getElementById('b-sl').value; document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b; const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join(''); document.getElementById('hex-in').value = hex; applyHex(hex); }
+function fromHex(v) { if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9A-Fa-f]{6}$/.test(v)) { const r = parseInt(v.slice(1, 3), 16), g = parseInt(v.slice(3, 5), 16), b = parseInt(v.slice(5, 7), 16); document.getElementById('r-sl').value = r; document.getElementById('g-sl').value = g; document.getElementById('b-sl').value = b; document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b; applyHex(v); } }
+function applyHex(hex) { document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38'); localStorage.setItem('alania_color', hex); }
+function sendRec() { const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value; if (!n || !l) return alert('Впиши ник и уровень!'); const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео')); window.location.href = 'tg://resolve?domain=experrent&text=' + txt; }
 
 if (localStorage.getItem('alania_perf') === '1') { document.body.classList.add('perf'); updatePerfBtn(true); }
-updateCatsBtn();
-updateMiku();
+updateCatsBtn(); updateMiku();
 const savedColor = localStorage.getItem('alania_color'), savedPreset = localStorage.getItem('alania_preset');
 if (savedColor) { document.getElementById('hex-in').value = savedColor; fromHex(savedColor); }
-else if (savedPreset && ths[savedPreset]) {
-    const [b, a, o1, o2] = ths[savedPreset];
-    document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a);
-    document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2);
-}
+else if (savedPreset && ths[savedPreset]) { const [b, a, o1, o2] = ths[savedPreset]; document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2); }
 
-initProf();
-draw();
-drawLb();
-setTimeout(spawnCat, 800);
+initProf(); draw(); drawLb(); setTimeout(spawnCat, 800);
 </script>
 </body>
-    </html>
-        
+</html>
