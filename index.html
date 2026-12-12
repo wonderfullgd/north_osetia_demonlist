@@ -5,19 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALANIA DEMONLIST</title>
 <style>
-    body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden; transition: background 0.3s; font-size: 0; }
-.wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; font-size: 16px; }
-    
 :root { --bg: #08090d; --acc: #a855f7; --gold: #ffaa00; --o1: rgba(168,85,247,0.35); --o2: rgba(255,170,0,0.25); }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden; transition: background 0.3s; }
-.orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden; transition: background 0.3s; font-size: 0; }
+.orbs { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
 .orb { position: absolute; border-radius: 50%; filter: blur(85px); animation: fl 10s infinite alternate ease-in-out; }
 .o1 { width: 320px; height: 320px; background: var(--o1); top: -40px; left: -50px; }
 .o2 { width: 360px; height: 360px; background: var(--o2); bottom: -60px; right: -50px; animation-delay: -5s; }
 @keyframes fl { to { transform: translate(45px, 55px) scale(1.2); } }
 .glass { background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.09)); backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 10px 32px rgba(0,0,0,0.45), inset 0 1px 1.5px rgba(255,255,255,0.5); border-radius: 22px; }
-.wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; font-size: 16px; position: relative; z-index: 1; }
 header { padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transform-style: preserve-3d; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
 .brand { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
 .brand span { color: var(--acc); }
@@ -34,8 +31,9 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 @keyframes popIn { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 .card { padding: 14px 16px; margin-bottom: 14px; cursor: pointer; animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; }
 .card.tap { transform: scale(0.95); }
+.card.open { border-color: var(--acc); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+    .thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
 .av-pic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
 .av-pic img { width: 100%; height: 100%; object-fit: cover; }
 .rk { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 32px; }
@@ -58,13 +56,20 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .shake { animation: hardShake 0.14s infinite; }
 .cat-jump { position: fixed; bottom: -60px; font-size: 2.3rem; pointer-events: none; z-index: 900; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); animation: catHop 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) forwards; }
 @keyframes catHop { 0% { transform: translateY(0) rotate(-12deg) scale(0.85); opacity: 0; } 15% { opacity: 1; } 50% { transform: translateY(-135px) rotate(10deg) scale(1.1); } 85% { opacity: 1; } 100% { transform: translateY(15px) rotate(22deg) scale(0.9); opacity: 0; } }
-body.perf .orbs, body.perf .cat-jump { display: none !important; }
+
+/* Хацунэ Мику на фоне */
+#miku-bg { position: fixed; right: -15px; bottom: 0; height: 74vh; max-height: 540px; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(30px); transition: opacity 0.45s ease, transform 0.45s ease; filter: drop-shadow(0 0 25px rgba(57, 197, 187, 0.45)); animation: mikuSway 5s ease-in-out infinite alternate; }
+#miku-bg.show { opacity: 0.42; transform: translateX(0); }
+@keyframes mikuSway { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-10px) rotate(1.5deg); } }
+
+body.perf .orbs, body.perf .cat-jump, body.perf #miku-bg { display: none !important; }
 body.perf .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(22, 24, 34, 0.92) !important; box-shadow: none !important; }
 body.perf .card { animation: none !important; }
 </style>
 </head>
 <body>
 <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
+<img id="miku-bg" src="miku.png" onerror="this.onerror=null;this.src='https://wikimedia.org';">
 <div class="wrap">
     <header class="glass" id="top-hdr">
         <div class="brand">ALANIA <span>DEMONLIST</span> <span style="font-size:0.62rem;background:rgba(255,255,255,0.12);padding:3px 7px;border-radius:8px;vertical-align:middle;color:#fff;">PRE-RELEASE</span></div>
@@ -80,7 +85,7 @@ body.perf .card { animation: none !important; }
         <div id="lbox"></div>
     </div>
     <div id="t-lb" class="tab"><div id="pbox"></div></div>
-    open { border-color: var(--acc); }    <div id="t-sub" class="tab">
+    <div id="t-sub" class="tab">
         <div class="glass box">
             <h3 style="margin-bottom:12px;">Отправить рекорд</h3>
             <p style="font-size:0.8rem;color:rgba(255,255,255,0.65);margin-bottom:12px;">Новые уровни принимаются от сложности <b>Insane Demon</b> и выше (с видео и звуком кликов).</p>
@@ -119,73 +124,28 @@ body.perf .card { animation: none !important; }
                 </div>
                 <button class="tbtn" id="cats-btn" onclick="toggleCats()" style="min-width:95px;">Вкл 🐱</button>
             </div>
-        </div>
-        <div class="glass box">
-            <h3>Темы жидкого стекла</h3>
-            <div class="grid">
-                <button class="tbtn" onclick="th('purp')">Neon Purple</button>
-                <button class="tbtn" onclick="th('alan')">Алания</button>
-                <button class="tbtn" onclick="th('gold')">Global Gold</button>
-            </div>
-            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <span style="font-size:0.85rem;font-weight:700;">Свой RGB / HEX цвет:</span>
-                    <input type="text" id="hex-in" value="#a855f7" maxlength="7" oninput="fromHex(this.value)" style="width:95px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);color:#fff;font-weight:700;text-align:center;text-transform:uppercase;outline:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">
+                <div>
+                    <div style="font-weight:800;font-size:0.95rem;">🎤 Мику на заднем фоне</div>
+                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.65);margin-top:2px;">Полупрозрачный арт Хацунэ Мику под стеклом</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;font-size:0.8rem;font-weight:700;">
-                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#ff5555;">R</span><input type="range" id="r-sl" min="0" max="255" value="168" oninput="fromRgb()" style="flex:1;accent-color:#ff5555;"><span id="r-v" style="width:28px;text-align:right;">168</span></label>
-                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#55ff55;">G</span><input type="range" id="g-sl" min="0" max="255" value="85" oninput="fromRgb()" style="flex:1;accent-color:#55ff55;"><span id="g-v" style="width:28px;text-align:right;">85</span></label>
-                    <label style="display:flex;align-items:center;gap:10px;"><span style="width:16px;color:#5599ff;">B</span><input type="range" id="b-sl" min="0" max="255" value="247" oninput="fromRgb()" style="flex:1;accent-color:#5599ff;"><span id="b-v" style="width:28px;text-align:right;">247</span></label>
-                </div>
+                <button class="tbtn" id="miku-btn" onclick="toggleMiku()" style="min-width:95px;">Выкл</button>
             </div>
         </div>
-    </div>
-</div>
-<div id="scare-overlay" style="position:fixed;inset:0;background:#1a0000;z-index:9999;display:none;" onclick="this.style.display='none';document.body.classList.remove('shake');">
-    <img src="screamer.png" style="width:100vw;height:100vh;object-fit:cover;">
-</div>
-<script>
-const data = [
-    { rank: 1, name: "The Golden", id: "60978746", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
-    { rank: 2, name: "Sweater Weather", id: "66611134", creator: "velyn", pts: 880, img: "sw.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
-    { rank: 3, name: "Nine Circles", id: "4284013", creator: "Zobros", pts: 784.58, img: "nc.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
-    { rank: 4, name: "The Nightmare", id: "13519", creator: "Jax", pts: 520, img: "tn.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
-    { rank: 5, name: "Platinum Adventure", id: "5904109", creator: "Jerry Bronze V", pts: 480, img: "pa.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
-    { rank: 6, name: "Verity in GD", id: "149730885", creator: "0004484", pts: 440, img: "verity.png", recs: [{ user: "mitromchik", pct: 100, hz: "60 FPS" }] }
-];
-
-function copyText(e, text, btn, doneTxt) {
-    e.stopPropagation();
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    const old = btn.innerText;
-    btn.innerText = doneTxt || 'Скопировано ✓';
-    setTimeout(() => { btn.innerText = old; }, 1500);
+        let mikuOn = localStorage.getItem('alania_miku') === '1';
+function updateMiku() {
+    const img = document.getElementById('miku-bg');
+    const b = document.getElementById('miku-btn');
+    if (img) img.classList.toggle('show', mikuOn);
+    if (b) { b.innerText = mikuOn ? 'Вкл 🎤' : 'Выкл'; b.style.background = mikuOn ? '#39c5bb' : 'rgba(255,255,255,0.08)'; }
+}
+function toggleMiku() {
+    mikuOn = !mikuOn;
+    localStorage.setItem('alania_miku', mikuOn ? '1' : '0');
+    updateMiku();
 }
 
-function add3d(el, rx, ry) {
-    const tilt = e => {
-        const r = el.getBoundingClientRect();
-        const p = e.touches ? e.touches[0] : e;
-        const nx = ((p.clientX - r.left) / r.width) * 2 - 1;
-        const ny = ((p.clientY - r.top) / r.height) * 2 - 1;
-        el.style.transform = `perspective(500px) rotateX(${(-ny * rx).toFixed(1)}deg) rotateY(${(nx * ry).toFixed(1)}deg) scale(0.95)`;
-    };
-    const reset = () => { el.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale(1)'; };
-    el.addEventListener('touchstart', tilt, { passive: true });
-    el.addEventListener('touchmove', tilt, { passive: true });
-    el.addEventListener('touchend', reset);
-    el.addEventListener('mousedown', tilt);
-    el.addEventListener('mouseup', reset);
-    el.addEventListener('mouseleave', reset);
-}
-add3d(document.getElementById('top-hdr'), 10, 14);
-document.querySelectorAll('nav button').forEach(b => add3d(b, 14, 18));
-    let catsOn = localStorage.getItem('alania_cats') !== '0';
+let catsOn = localStorage.getItem('alania_cats') !== '0';
 const catEmojis = ['🐱', '🐈', '🐈‍⬛', '😸', '😼'];
 function updateCatsBtn() {
     const b = document.getElementById('cats-btn');
@@ -354,20 +314,18 @@ function fromHex(v) {
     }
 }
 
-function applyHex(hex) {
-    document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38');
-    localStorage.setItem('alania_color', hex);
+function applyHex(hex) {document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38');
+localStorage.setItem('alania_color', hex);
 }
-
 function sendRec() {
-    const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value;
-    if (!n || !l) return alert('Впиши ник и уровень!');
-    
-    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
+const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value;
+if (!n || !l) return alert('Впиши ник и уровень!');
+const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
 window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
 }
 if (localStorage.getItem('alania_perf') === '1') { document.body.classList.add('perf'); updatePerfBtn(true); }
 updateCatsBtn();
+updateMiku();
 const savedColor = localStorage.getItem('alania_color'), savedPreset = localStorage.getItem('alania_preset');
 if (savedColor) { document.getElementById('hex-in').value = savedColor; fromHex(savedColor); }
 else if (savedPreset && ths[savedPreset]) {
@@ -379,9 +337,7 @@ initProf();
 draw();
 drawLb();
 setTimeout(spawnCat, 800);
-</script>
-</body>
-</html>
 
 
-    
+        
+        
