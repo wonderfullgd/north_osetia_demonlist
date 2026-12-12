@@ -184,7 +184,6 @@ function th(k) {
 function col(v) {
     document.documentElement.style.setProperty('--acc', v);
     document.documentElement.style.setProperty('--o1', v + '55');
-}
 function sendRec() {
     const n = document.getElementById('s-nick').value;
     const l = document.getElementById('s-lvl').value;
@@ -192,8 +191,9 @@ function sendRec() {
     if (!n || !l) return alert('Впиши ник и уровень!');
     const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
     const tg = 'https://' + 't.me/experrent?text=' + txt;
-    window.open(tg, '_blank');
+    window.location.href = tg;
 }
+    
 draw();
 drawLb();
 </script>
