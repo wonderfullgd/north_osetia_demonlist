@@ -89,9 +89,16 @@ nav button:active { transform: scale(0.93); }
         <button onclick="go('sub', this)">Отправить</button>
         <button id="bset" onclick="go('set', this)">Настройки</button>
     </nav>
-    <div id="t-list" class="tab act">
-        <input type="text" class="glass search" id="q" placeholder="Поиск уровня или игрока..." oninput="draw()">
-        <div id="lbox"></div>
+     <div id="t-sub" class="tab">
+    <div class="glass box">
+        <h3 style="margin-bottom:12px;">Отправить рекорд</h3>
+        <input type="text" id="s-nick" class="glass search" placeholder="Твой ник в GD" style="margin-bottom:10px;">
+        <input type="text" id="s-lvl" class="glass search" placeholder="Название уровня и %" style="margin-bottom:10px;">
+        <input type="text" id="s-vid" class="glass search" placeholder="Ссылка на видео с кликами" style="margin-bottom:14px;">
+        <button class="tbtn" style="width:100%;background:var(--acc);" onclick="sendRec()">Отправить в Telegram ↗</button>
+    </div>
+     </div>
+    
     </div>
     <div id="t-lb" class="tab"><div id="pbox"></div></div>
     <div id="t-sub" class="tab">
