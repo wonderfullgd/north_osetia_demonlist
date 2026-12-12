@@ -181,6 +181,57 @@
         }
     </style>
 </head>
+    /* 1. Живые цветные пятна на фоне для преломления стекла */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: -1;
+    pointer-events: none;
+    animation: orbMove 10s infinite alternate ease-in-out;
+}
+body::before { background: rgba(155, 81, 224, 0.25); top: -50px; left: -50px; }
+body::after { background: rgba(255, 170, 0, 0.18); bottom: -50px; right: -50px; animation-delay: -5s; }
+
+@keyframes orbMove {
+    to { transform: translate(40px, 50px) scale(1.2); }
+}
+
+/* 2. Эффект «Жидкого стекла» на карточках и блоках */
+header, input, .card, .level-card, [class*="card"], [class*="item"] {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+    border-radius: 20px !important;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* 3. Плавная пружинящая анимация при нажатии и наведении */
+.card:hover, .level-card:hover, [class*="card"]:hover, [class*="item"]:hover {
+    transform: translateY(-4px) scale(1.02) !important;
+    border-color: rgba(187, 134, 252, 0.65) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.65) !important;
+}
+
+.card:active, .level-card:active, button:active {
+    transform: scale(0.96) !important;
+}
+
+/* Плавное появление элементов при открытии */
+main > div, section > div {
+    animation: smoothAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes smoothAppear {
+    from { opacity: 0; transform: translateY(15px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+    
 <body>
 
 <div class="bg-orbs">
