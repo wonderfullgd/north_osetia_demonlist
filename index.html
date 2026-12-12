@@ -252,11 +252,13 @@ function fromHex(v) {
     }
 }
 
-function applyHex(hex) {
+ applyHex(hex) {
+    function applyHex(hex) {
     document.documentElement.style.setProperty('--acc', hex);
     document.documentElement.style.setProperty('--o1', hex + '55');
-}
-    
+    document.documentElement.style.setProperty('--o2', hex + '38');
+    }
+     
 function sendRec() {
     const n = document.getElementById('s-nick').value;
     const l = document.getElementById('s-lvl').value;
