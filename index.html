@@ -92,7 +92,7 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active {
     <div id="t-lb" class="tab"><div id="pbox"></div></div>
     <div id="t-sub" class="tab">
         <div class="glass box">
-            <h3 style="margin-bottom:12px;">Отправить рекорд (от unsane demon!!!)</h3>
+            <h3 style="margin-bottom:12px;">Отправить рекорд</h3>
             <input type="text" id="s-nick" class="glass search" placeholder="Твой ник в GD" style="margin-bottom:10px;">
             <input type="text" id="s-lvl" class="glass search" placeholder="Название уровня и %" style="margin-bottom:10px;">
             <input type="text" id="s-vid" class="glass search" placeholder="Ссылка на видео с кликами" style="margin-bottom:14px;">
@@ -220,7 +220,7 @@ function sendRec() {
     const l = document.getElementById('s-lvl').value;
     const v = document.getElementById('s-vid').value;
     if (!n || !l) return alert('Впиши ник и уровень!');
-    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень (строго от сложности insane demon!) ' + l + ', Видео: ' + (v || 'Без видео'));
+    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень' + l + ', Видео: ' + (v || 'Без видео'));
     window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
 }
 draw();
