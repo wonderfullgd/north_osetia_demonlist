@@ -28,11 +28,11 @@ header { padding: 16px 18px; margin-bottom: 16px; display: flex; justify-content
 .brand span { color: var(--acc); }
 .t-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 7px 12px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 
-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
 nav::-webkit-scrollbar { display: none; }
 nav button {
     flex-shrink: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
-    color: #fff; padding: 9px 15px; border-radius: 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    color: #fff; padding: 8px 11px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
 }
 nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 16px var(--o1); }
@@ -89,24 +89,18 @@ nav button:active { transform: scale(0.93); }
         <button onclick="go('sub', this)">Отправить</button>
         <button id="bset" onclick="go('set', this)">Настройки</button>
     </nav>
-     <div id="t-sub" class="tab">
-         <div id="t-lb" class="tab"><div id="pbox"></div></div>
-<div id="t-sub" class="tab">
-    <div class="glass box">
-        <h3 style="margin-bottom:12px;">Отправить рекорд</h3>
-        <input type="text" id="s-nick" class="glass search" placeholder="Твой ник в GD" style="margin-bottom:10px;">
-        <input type="text" id="s-lvl" class="glass search" placeholder="Название уровня и %" style="margin-bottom:10px;">
-        <input type="text" id="s-vid" class="glass search" placeholder="Ссылка на видео с кликами" style="margin-bottom:14px;">
-        <button class="tbtn" style="width:100%;background:var(--acc);" onclick="sendRec()">Отправить в Telegram ↗</button>
-    </div>
-     </div>
-    
+    <div id="t-list" class="tab act">
+        <input type="text" class="glass search" id="q" placeholder="Поиск уровня или игрока..." oninput="draw()">
+        <div id="lbox"></div>
     </div>
     <div id="t-lb" class="tab"><div id="pbox"></div></div>
     <div id="t-sub" class="tab">
         <div class="glass box">
-            <h3>Подача рекорда</h3>
-            <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);margin-top:8px;">Запиши прохождение со звуком кликов и отправь модератору листа (<b>Wonderfullll</b>).</p>
+            <h3 style="margin-bottom:12px;">Отправить рекорд</h3>
+            <input type="text" id="s-nick" class="glass search" placeholder="Твой ник в GD" style="margin-bottom:10px;">
+            <input type="text" id="s-lvl" class="glass search" placeholder="Название уровня и %" style="margin-bottom:10px;">
+            <input type="text" id="s-vid" class="glass search" placeholder="Ссылка на видео с кликами" style="margin-bottom:14px;">
+            <button class="tbtn" style="width:100%;background:var(--acc);" onclick="sendRec()">Отправить в Telegram ↗</button>
         </div>
     </div>
     <div id="t-set" class="tab">
@@ -184,25 +178,24 @@ const ths = {
 function th(k) {
     const [b, a, o1, o2] = ths[k];
     document.documentElement.style.setProperty('--bg', b);
-document.documentElement.style.setProperty('--acc', a);
-document.documentElement.style.setProperty('--o1', o1);
-document.documentElement.style.setProperty('--o2', o2);
+    document.documentElement.style.setProperty('--acc', a);
+    document.documentElement.style.setProperty('--o1', o1);
+    document.documentElement.style.setProperty('--o2', o2);
 }
 function col(v) {
-document.documentElement.style.setProperty('--acc', v);
-document.documentElement.style.setProperty('--o1', v + '55');
+    document.documentElement.style.setProperty('--acc', v);
+    document.documentElement.style.setProperty('--o1', v + '55');
 }
-drawLb();
-draw();
-    function sendRec() {
+function sendRec() {
     const n = document.getElementById('s-nick').value;
     const l = document.getElementById('s-lvl').value;
     const v = document.getElementById('s-vid').value;
     if (!n || !l) return alert('Впиши ник и уровень!');
-    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Нет'));
+    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
     window.open('https://t.me' + txt, '_blank');
 }
-
+draw();
+drawLb();
 </script>
 </body>
 </html>
