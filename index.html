@@ -15,15 +15,15 @@ body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden
 @keyframes fl { to { transform: translate(45px, 55px) scale(1.2); } }
 .glass { background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.09)); backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 10px 32px rgba(0,0,0,0.45), inset 0 1px 1.5px rgba(255,255,255,0.5); border-radius: 22px; }
 .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; }
-header { padding: 16px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-.brand { font-size: 1.15rem; font-weight: 800; }
+header { padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.brand { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
 .brand span { color: var(--acc); }
-.t-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 7px 12px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
-nav::-webkit-scrollbar { display: none; }
-nav button { flex-shrink: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; padding: 8px 11px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease; }
+.t-pill { flex-shrink: 0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 8px 13px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+.t-pill.act { background: var(--acc); border-color: rgba(255,255,255,0.45); box-shadow: 0 4px 14px var(--o1); }
+nav { display: flex; gap: 8px; margin-bottom: 16px; }
+nav button { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; padding: 10px 8px; border-radius: 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease; }
 nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 16px var(--o1); }
-nav button:active, .t-pill:active, .tbtn:active, .c-btn:active, .av-btn:active { transform: scale(0.9); }
+nav button:active, .t-pill:active, .tbtn:active, .c-btn:active { transform: scale(0.92); }
 .search { width: 100%; padding: 13px 16px; margin-bottom: 18px; color: #fff; font-size: 0.9rem; outline: none; }
 .tab { display: none; animation: up 0.35s ease; }
 .tab.act { display: block; }
@@ -34,11 +34,8 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active, .av-btn:active {
 .card.open { border-color: var(--acc); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
-.av-pic { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
+.av-pic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
 .av-pic img { width: 100%; height: 100%; object-fit: cover; }
-.av-grid { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
-.av-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); font-size: 1.3rem; cursor: pointer; transition: 0.2s; }
-.av-btn.sel { border-color: var(--acc); background: rgba(255,255,255,0.2); box-shadow: 0 0 12px var(--o1); }
 .rk { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 32px; }
 .inf { flex: 1; min-width: 0; }
 .nm { font-size: 1rem; font-weight: 800; line-height: 1.35; }
@@ -63,14 +60,13 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active, .av-btn:active {
 <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
 <div class="wrap">
     <header class="glass">
-        <div class="brand">ALANIA <span>DEMONLIST</span> <span style="font-size:0.65rem;background:rgba(255,255,255,0.12);padding:3px 7px;border-radius:8px;vertical-align:middle;color:#fff;">PRE-RELEASE</span></div>
-        <button class="t-pill" onclick="go('set', document.getElementById('bset'))">⚙ Тема</button>
+        <div class="brand">ALANIA <span>DEMONLIST</span> <span style="font-size:0.62rem;background:rgba(255,255,255,0.12);padding:3px 7px;border-radius:8px;vertical-align:middle;color:#fff;">PRE-RELEASE</span></div>
+        <button class="t-pill" id="bset" onclick="go('set', this)">⚙ Настройки</button>
     </header>
     <nav>
         <button class="act" onclick="go('list', this)">Уровни</button>
         <button onclick="go('lb', this)">Топ игроков</button>
         <button onclick="go('sub', this)">Отправить</button>
-        <button id="bset" onclick="go('set', this)">Настройки</button>
     </nav>
     <div id="t-list" class="tab act">
         <input type="text" class="glass search" id="q" placeholder="Поиск уровня или игрока..." oninput="draw()">
@@ -90,11 +86,16 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active, .av-btn:active {
     <div id="t-set" class="tab">
         <div class="glass box">
             <h3>Мой профиль</h3>
-            <p style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin:4px 0 10px;">Укажи свой ник из GD — аватарка появится в топе игроков, а ник подставится в форму заявки.</p>
-            <input type="text" id="p-nick" class="glass search" placeholder="Твой ник в GD (например: Wonderfullll)" oninput="saveProf()" style="margin-bottom:8px;">
-            <div style="font-size:0.8rem;font-weight:700;">Выбери иконку:</div>
-            <div class="av-grid" id="av-list"></div>
-            <input type="text" id="p-avurl" class="glass search" placeholder="Или прямая ссылка на своё фото (необязательно)" oninput="saveProf()" style="margin-bottom:0;">
+            <p style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin:4px 0 12px;">Укажи ник из GD и загрузи аватарку из галереи — она появится в топе игроков.</p>
+            <input type="text" id="p-nick" class="glass search" placeholder="Твой ник в GD (например: Wonderfullll)" oninput="saveProf()" style="margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="av-pic" id="prev-av" style="width:52px;height:52px;font-size:1.5rem;">🎮</div>
+                <label class="tbtn" style="flex:1;text-align:center;background:var(--acc);border:none;">
+                    📷 Загрузить фото из галереи
+                    <input type="file" accept="image/*" onchange="uploadAv(this)" style="display:none;">
+                </label>
+                <button class="tbtn" onclick="clearAv()" style="padding:12px 14px;" title="Удалить фото">✕</button>
+            </div>
         </div>
         <div class="glass box">
             <h3>Темы жидкого стекла</h3>
@@ -141,30 +142,47 @@ function copyText(e, text, btn, doneTxt) {
     const old = btn.innerText;
     btn.innerText = doneTxt || 'Скопировано ✓';
     setTimeout(() => { btn.innerText = old; }, 1500);
-}const icons = ['👿', '👑', '⚡', '🔥', '💀', '🐉', '🧊', '🎯'];
-let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","icon":"👿","url":""}');
+}
+    let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","img":""}');
 
 function initProf() {
     document.getElementById('p-nick').value = prof.nick || '';
-    document.getElementById('p-avurl').value = prof.url || '';
     if (prof.nick) document.getElementById('s-nick').value = prof.nick;
-    const box = document.getElementById('av-list');
-    box.innerHTML = '';
-    icons.forEach(ic => {
-        const b = document.createElement('button');
-        b.className = 'av-btn' + (prof.icon === ic && !prof.url ? ' sel' : '');
-        b.innerText = ic;
-        b.onclick = () => { prof.icon = ic; prof.url = ''; document.getElementById('p-avurl').value = ''; saveProf(); initProf(); };
-        box.appendChild(b);
-    });
+    const prev = document.getElementById('prev-av');
+    prev.innerHTML = prof.img ? '<img src="' + prof.img + '">' : (prof.nick.toLowerCase() === 'wonderfullll' ? '👑' : '🎮');
 }
 
 function saveProf() {
     prof.nick = document.getElementById('p-nick').value.trim();
-    prof.url = document.getElementById('p-avurl').value.trim();
     localStorage.setItem('alania_prof', JSON.stringify(prof));
     if (prof.nick) document.getElementById('s-nick').value = prof.nick;
+    initProf();
     drawLb();
+}
+
+function uploadAv(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 150; c.height = 150;
+            const ctx = c.getContext('2d');
+            const min = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 150, 150);
+            prof.img = c.toDataURL('image/jpeg', 0.82);
+            saveProf();
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function clearAv() {
+    prof.img = '';
+    saveProf();
 }
 
 function draw() {
@@ -206,7 +224,7 @@ function drawLb() {
         const hardest = info.wins[0];
         const totalPts = Number(info.pts.toFixed(2));
         const isMe = prof.nick && prof.nick.toLowerCase() === u.toLowerCase();
-        let avHtml = '<div class="av-pic">' + (isMe ? (prof.url ? '<img src="' + prof.url + '">' : prof.icon) : (u === 'Wonderfullll' ? '👑' : '🎮')) + '</div>';
+        let avHtml = '<div class="av-pic">' + (isMe && prof.img ? '<img src="' + prof.img + '">' : (u === 'Wonderfullll' ? '👑' : '🎮')) + '</div>';
         let badges = '';
         if (u === 'Wonderfullll') badges += '<span class="badge gold">👑 Создатель</span>';
         if (i === 0) badges += '<span class="badge gold">🥇 Топ-1</span>';
@@ -227,7 +245,7 @@ function drawLb() {
 
 function go(id, b) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
-    document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
+    document.querySelectorAll('nav button, .t-pill').forEach(x => x.classList.remove('act'));
     document.getElementById('t-' + id).classList.add('act');
     if (b) b.classList.add('act');
 }
@@ -290,5 +308,3 @@ drawLb();
 </script>
 </body>
 </html>
-
-                                                  
