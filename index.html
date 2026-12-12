@@ -100,6 +100,7 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 <div id="scare-overlay" onclick="this.classList.remove('show'); document.body.classList.remove('shake');">
     <img src="screamer.png" style="width:100vw; height:100vh; object-fit:cover;">
 </div>
+    
 <script>
 const data = [
     { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
@@ -160,7 +161,8 @@ function th(k) {
     if (seq.length === 6 && seq[0] === seq[1] && seq[2] === seq[3] && seq[4] === seq[5] && new Set(seq).size === 3) {
         seq = [];
         document.body.classList.add('shake');
-        setTimeout(() => { document.getElementById('scare-overlay').classList.add('show'); }, 350);
+        setTimeout(() => { document.getElementById('scare-overlay').style.display = 'block'; }, 350);
+        
     }
 }
 function col(v) {
