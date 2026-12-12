@@ -97,7 +97,9 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
         <div id="mbody"></div>
     </div>
 </div>
-<div id="scare-overlay" onclick="this.classList.remove('show'); document.body.classList.remove('shake');"></div>
+<div id="scare-overlay" onclick="this.classList.remove('show'); document.body.classList.remove('shake');">
+    <img src="screamer.png" style="width:100vw; height:100vh; object-fit:cover;">
+</div>
 <script>
 const data = [
     { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
