@@ -48,12 +48,15 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active { transform: scal
 .ritem { display: flex; justify-content: space-between; padding: 9px 12px; margin-top: 6px; background: rgba(255,255,255,0.06); border-radius: 12px; font-size: 0.85rem; }
 .box { padding: 20px; margin-bottom: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 14px 0 18px; }
-.tbtn { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; }
+.tbtn { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; transition: 0.2s; }
 .badge { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); margin-left: 6px; vertical-align: middle; }
 .badge.gold { background: rgba(255, 170, 0, 0.2); border-color: rgba(255, 170, 0, 0.5); color: var(--gold); }
 .hardest-box { background: linear-gradient(135deg, rgba(255,170,0,0.15), rgba(255,255,255,0.04)); border: 1px solid rgba(255,170,0,0.35); padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 0.85rem; }
 @keyframes hardShake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-10px, 8px); } 50% { transform: translate(10px, -8px); } 75% { transform: translate(-8px, -8px); } }
 .shake { animation: hardShake 0.14s infinite; }
+body.perf .orbs { display: none !important; }
+body.perf .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(22, 24, 34, 0.92) !important; box-shadow: none !important; }
+body.perf .card { animation: none !important; }
 </style>
 </head>
 <body>
@@ -96,6 +99,13 @@ nav button:active, .t-pill:active, .tbtn:active, .c-btn:active { transform: scal
                 </label>
                 <button class="tbtn" onclick="clearAv()" style="padding:12px 14px;" title="Удалить фото">✕</button>
             </div>
+        </div>
+        <div class="glass box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+                <div style="font-weight:800;font-size:0.95rem;">⚡ Режим производительности</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.65);margin-top:2px;">Убирает свечения и размытие для плавности</div>
+            </div>
+            <button class="tbtn" id="perf-btn" onclick="togglePerf()" style="min-width:95px;">Выкл</button>
         </div>
         <div class="glass box">
             <h3>Темы жидкого стекла</h3>
@@ -183,6 +193,19 @@ function uploadAv(input) {
 function clearAv() {
     prof.img = '';
     saveProf();
+}
+
+function togglePerf() {
+    const on = document.body.classList.toggle('perf');
+    localStorage.setItem('alania_perf', on ? '1' : '0');
+    updatePerfBtn(on);
+}
+
+function updatePerfBtn(on) {
+    const b = document.getElementById('perf-btn');
+    if (!b) return;
+    b.innerText = on ? 'Вкл ⚡' : 'Выкл';
+    b.style.background = on ? 'var(--acc)' : 'rgba(255,255,255,0.08)';
 }
 
 function draw() {
@@ -294,6 +317,7 @@ function sendRec() {
     window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
 }
 
+if (localStorage.getItem('alania_perf') === '1') { document.body.classList.add('perf'); updatePerfBtn(true); }
 const savedColor = localStorage.getItem('alania_color'), savedPreset = localStorage.getItem('alania_preset');
 if (savedColor) { document.getElementById('hex-in').value = savedColor; fromHex(savedColor); }
 else if (savedPreset && ths[savedPreset]) {
