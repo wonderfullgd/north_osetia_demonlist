@@ -13,64 +13,34 @@ body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden
 .o1 { width: 320px; height: 320px; background: var(--o1); top: -40px; left: -50px; }
 .o2 { width: 360px; height: 360px; background: var(--o2); bottom: -60px; right: -50px; animation-delay: -5s; }
 @keyframes fl { to { transform: translate(45px, 55px) scale(1.2); } }
-
-.glass {
-    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.09));
-    backdrop-filter: blur(22px) saturate(190%);
-    -webkit-backdrop-filter: blur(22px) saturate(190%);
-    border: 1px solid rgba(255,255,255,0.25);
-    box-shadow: 0 10px 32px rgba(0,0,0,0.45), inset 0 1px 1.5px rgba(255,255,255,0.5), inset 0 -2px 6px rgba(0,0,0,0.3);
-    border-radius: 22px;
-}
+.glass { background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.09)); backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 10px 32px rgba(0,0,0,0.45), inset 0 1px 1.5px rgba(255,255,255,0.5); border-radius: 22px; }
 .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; }
 header { padding: 16px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
 .brand { font-size: 1.15rem; font-weight: 800; }
 .brand span { color: var(--acc); }
 .t-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 7px 12px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-
 nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
 nav::-webkit-scrollbar { display: none; }
-nav button {
-    flex-shrink: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
-    color: #fff; padding: 8px 11px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
-}
+nav button { flex-shrink: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; padding: 8px 11px; border-radius: 14px; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: 0.25s; }
 nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 16px var(--o1); }
-nav button:active { transform: scale(0.93); }
-
 .search { width: 100%; padding: 13px 16px; margin-bottom: 18px; color: #fff; font-size: 0.9rem; outline: none; }
-.tab { display: none; animation: up 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.tab { display: none; animation: up 0.35s ease; }
 .tab.act { display: block; }
-@keyframes up { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .card {
-    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 16px; margin-bottom: 14px; cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
-    animation: up 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-.card:hover { transform: translateY(-4px) scale(1.015); border-color: rgba(255,255,255,0.55); }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 14px; cursor: pointer; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .card:active { transform: scale(0.96); }
-.card::after {
-    content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.26), transparent);
-    transform: skewX(-25deg); transition: left 0.65s ease; pointer-events: none;
-}
-.card:hover::after { left: 150%; }
-
 .thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
 .rk { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 32px; }
 .inf { flex: 1; min-width: 0; }
 .nm { font-size: 1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb { font-size: 0.76rem; color: rgba(255,255,255,0.65); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pt { font-size: 0.88rem; font-weight: 800; color: var(--acc); white-space: nowrap; }
-
 .box { padding: 20px; margin-bottom: 14px; }
 .row { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; margin-bottom: 12px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 14px 0 18px; }
 .tbtn { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; }
-
 .mod { position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-.mod.open { display: flex; animation: up 0.25s ease; }
+.mod.open { display: flex; }
 .mbox { width: 100%; max-width: 450px; padding: 22px; position: relative; }
 .xbtn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: #fff; font-weight: 800; cursor: pointer; }
 .ritem { display: flex; justify-content: space-between; padding: 10px 14px; margin-top: 8px; background: rgba(255,255,255,0.07); border-radius: 14px; font-size: 0.88rem; }
@@ -123,24 +93,20 @@ nav button:active { transform: scale(0.93); }
         <div id="mbody"></div>
     </div>
 </div>
-    <script>
-const goldenPic = 'thegoldenThumb.png';
-
+<script>
 const data = [
-    { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, img: goldenPic, recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
+    { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
     { rank: 2, name: "Nine Circles", creator: "Zobros", pts: 784.58, img: "", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] }
 ];
-
 function draw() {
     const s = document.getElementById('q').value.toLowerCase();
     const box = document.getElementById('lbox');
     box.innerHTML = '';
-    data.forEach((l, i) => {
+    data.forEach(l => {
         const first = l.recs[0] ? l.recs[0].user : 'Нет';
         if (!l.name.toLowerCase().includes(s) && !first.toLowerCase().includes(s)) return;
         const c = document.createElement('div');
         c.className = 'glass card';
-        c.style.animationDelay = (i * 0.08) + 's';
         c.onclick = () => {
             let h = '<div class="rk">#' + l.rank + ' ТОП</div><h2 style="margin:4px 0">' + l.name + '</h2><div class="sb">Автор: ' + l.creator + ' • ' + l.pts + ' pts</div><h4 style="margin-top:14px">Рекорды:</h4>';
             l.recs.forEach(r => { h += '<div class="ritem"><b>' + r.user + '</b><span>' + r.pct + '% • ' + r.hz + '</span></div>'; });
@@ -152,7 +118,6 @@ function draw() {
         box.appendChild(c);
     });
 }
-
 function drawLb() {
     const sc = {};
     data.forEach(l => l.recs.forEach(r => { if (r.pct === 100) sc[r.user] = (sc[r.user] || 0) + l.pts; }));
@@ -165,14 +130,12 @@ function drawLb() {
         box.appendChild(d);
     });
 }
-
 function go(id, b) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
     document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
     document.getElementById('t-' + id).classList.add('act');
     if (b) b.classList.add('act');
 }
-
 const ths = {
     purp: ['#08090d', '#a855f7', 'rgba(168,85,247,0.35)', 'rgba(255,170,0,0.25)'],
     alan: ['#11090b', '#ef4444', 'rgba(255,255,255,0.22)', 'rgba(239,68,68,0.35)'],
