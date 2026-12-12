@@ -1,117 +1,294 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alania Demonlist</title>
-  <style>
-    :root { --bg:#0c0c10; --card:#14141c; --border:#262636; --text:#f2f2f7; --muted:#9494ab; --in:#0e0e14; --acc:#a855f7; }
-    body.amoled { --bg:#000; --card:#0a0a0e; --border:#1d1d26; --in:#000; }
-    body.light { --bg:#f3f4f8; --card:#fff; --border:#e2e4ec; --text:#111118; --muted:#64647a; --in:#f3f4f8; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); padding-bottom:40px; }
-    header { background:var(--card); border-bottom:1px solid var(--border); padding:14px 16px; position:sticky; top:0; }
-    .wrap { max-width:860px; margin:0 auto; padding:0 14px; }
-    .top { display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:19px; font-weight:900; } .logo span { color:var(--acc); }
-    .gear { background:var(--in); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:8px; cursor:pointer; }
-    nav { display:flex; gap:8px; margin-top:12px; overflow-x:auto; }
-    .tab { background:var(--in); color:var(--muted); border:1px solid var(--border); padding:8px 13px; border-radius:9px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
-    .tab.on { background:var(--acc); color:#fff; border-color:var(--acc); }
-    .search { width:100%; margin:14px 0; padding:11px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--text); }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; cursor:pointer; }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .rk { font-size:19px; font-weight:900; min-width:40px; color:var(--acc); }
-    .rk.g { color:#facc15; }
-    .inf { flex:1; } .ttl { font-size:16px; font-weight:700; } .sub { font-size:12px; color:var(--muted); margin-top:2px; }
-    .pts { font-weight:800; color:var(--acc); text-align:right; }
-    .vic { margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:12px; display:none; }
-    .card.open .vic { display:block; }
-    form { display:flex; flex-direction:column; gap:10px; }
-    input, select { background:var(--in); border:1px solid var(--border); color:var(--text); padding:10px; border-radius:9px; }
-    .btn { background:var(--acc); color:#fff; border:none; padding:11px; border-radius:9px; font-weight:700; cursor:pointer; }
-    .hide { display:none; }
-    .dots { display:flex; gap:10px; margin-top:8px; }
-    .dot { width:30px; height:30px; border-radius:50%; border:2px solid var(--border); cursor:pointer; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Ossetia Demonlist</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --accent: #ffaa00;
+            --orb1: rgba(255, 170, 0, 0.22);
+            --orb2: rgba(230, 57, 70, 0.18);
+            --text: #ffffff;
+            --subtext: rgba(255, 255, 255, 0.65);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        /* Плавающие цветные пятна для преломления в жидком стекле */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            animation: floatOrb 14s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 380px; height: 380px; background: var(--orb1); top: -80px; left: -80px; }
+        .orb-2 { width: 420px; height: 420px; background: var(--orb2); bottom: -100px; right: -80px; animation-delay: -5s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.15); }
+        }
+
+        /* Стиль Жидкого Стекла (Liquid Glass) */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -2px 6px rgba(0, 0, 0, 0.25);
+            border-radius: 22px;
+        }
+
+        .container { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+
+        /* Шапка и меню */
+        header {
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+        .logo span { color: var(--accent); }
+        .logo p { font-size: 0.75rem; color: var(--subtext); margin-top: 2px; }
+
+        nav { display: flex; gap: 8px; }
+        nav button {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        nav button:hover { transform: translateY(-2px); background: rgba(255,255,255,0.15); }
+        nav button.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+        /* Вкладки */
+        .tab { display: none; animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+        .tab.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Карточка уровня */
+        .level-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
+        }
+        .level-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            border-color: var(--accent);
+        }
+        .level-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+        .level-card:hover::after { left: 150%; }
+
+        .level-thumb {
+            width: 115px;
+            height: 68px;
+            border-radius: 14px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .level-info { flex: 1; }
+        .level-rank { font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+        .level-title { font-size: 1.15rem; font-weight: 800; margin: 2px 0; }
+        .level-meta { font-size: 0.8rem; color: var(--subtext); }
+        .level-pts {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        /* Модальное окно уровня */
+        .modal-bg {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center;
+            padding: 16px; z-index: 100;
+        }
+        .modal-bg.open { display: flex; animation: fadeUp 0.25s ease; }
+        .modal-box { width: 100%; max-width: 500px; padding: 24px; position: relative; }
+        .close-btn {
+            position: absolute; top: 16px; right: 16px;
+            background: rgba(255,255,255,0.12); border: none; color: #fff;
+            width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer;
+        }
+        .record-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 14px; margin-top: 8px;
+            background: rgba(255,255,255,0.06); border-radius: 12px;
+        }
+        .record-row a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+
+        /* Лидерборд и Настройки */
+        .lb-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 20px; margin-bottom: 12px;
+        }
+        .settings-box { padding: 22px; }
+        .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 20px; }
+        .theme-btn {
+            padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top"><div class="logo">ALANIA <span>DEMONLIST</span></div><button class="gear" onclick="go('set',null)">⚙️ Тема</button></div>
-  <nav>
-    <button class="tab on" onclick="go('list',this)">Уровни</button>
-    <button class="tab" onclick="go('lb',this)">Топ игроков</button>
-    <button class="tab" onclick="go('sub',this)">Отправить</button>
-    <button class="tab" onclick="go('set',this)">Настройки</button>
-  </nav>
-</div></header>
-<div class="wrap">
-  <div id="p-list"><input class="search" id="q" placeholder="Поиск..." oninput="draw()" /><div id="box"></div></div>
-  <div id="p-lb" class="hide" style="margin-top:14px"><div id="lbbox"></div></div>
-  <div id="p-sub" class="hide" style="margin-top:14px"><div class="card" style="cursor:default">
-    <form onsubmit="send(event)">
-      <input id="f1" placeholder="Ник в GD" required />
-      <input id="f2" placeholder="Город (Владикавказ...)" required />
-      <input id="f3" placeholder="Уровень" required />
-      <input id="f4" value="100%" required />
-      <select id="f5"><option>Mobile + Keyboard</option><option>Mobile (Touch)</option><option>PC</option></select>
-      <input id="f6" type="url" placeholder="Ссылка на видео" required />
-      <button class="btn">Отправить на проверку</button>
-      <div id="st" style="color:#22c55e;font-size:13px"></div>
-    </form>
-  </div></div>
-  <div id="p-set" class="hide" style="margin-top:14px"><div class="card" style="cursor:default">
-    <div style="font-weight:700;margin-bottom:8px">Тема фона</div>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button class="tab" onclick="thm('')">Тёмная</button>
-      <button class="tab" onclick="thm('amoled')">AMOLED</button>
-      <button class="tab" onclick="thm('light')">Светлая</button>
-    </div>
-    <div style="font-weight:700">Цвет акцента</div>
-    <div class="dots">
-      <div class="dot" style="background:#a855f7" onclick="col('#a855f7')"></div>
-      <div class="dot" style="background:#ef4444" onclick="col('#ef4444')"></div>
-      <div class="dot" style="background:#06b6d4" onclick="col('#06b6d4')"></div>
-      <div class="dot" style="background:#eab308" onclick="col('#eab308')"></div>
-      <div class="dot" style="background:#22c55e" onclick="col('#22c55e')"></div>
-    </div>
-  </div></div>
+
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
 </div>
+
+<div class="container">
+    <header class="liquid-glass">
+        <div class="logo">
+            <h1>NORTH OSSETIA <span>DEMONLIST</span></h1>
+            <p>Официальный топ игроков Северной Осетии</p>
+        </div>
+        <nav>
+            <button class="active" onclick="switchTab('list', this)">Уровни</button>
+            <button onclick="switchTab('leaderboard', this)">Топ игроков</button>
+            <button onclick="switchTab('settings', this)">Темы</button>
+        </nav>
+    </header>
+
+    <!-- Вкладка: Список уровней -->
+    <div id="tab-list" class="tab active"></div>
+
+    <!-- Вкладка: Топ игроков -->
+    <div id="tab-leaderboard" class="tab"></div>
+
+    <!-- Вкладка: Настройки тем -->
+    <div id="tab-settings" class="tab">
+        <div class="liquid-glass settings-box">
+            <h3>Кастомизация темы</h3>
+            <p style="font-size:0.85rem; color:var(--subtext); margin-top:4px;">Выбери готовый стиль или свой цвет подсветки жидкого стекла:</p>
+            <div class="theme-grid">
+                <button class="theme-btn" onclick="setTheme('gold')">Global Gold</button>
+                <button class="theme-btn" onclick="setTheme('alania')">Алания (Осетия)</button>
+                <button class="theme-btn" onclick="setTheme('neon')">Кибер-Неон</button>
+            </div>
+            <label style="font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:12px;">
+                Свой цвет акцента:
+                <input type="color" id="colorPicker" value="#ffaa00" onchange="setCustomAccent(this.value)" style="border:none; width:40px; height:32px; background:none; cursor:pointer;">
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с рекордами уровня -->
+<div class="modal-bg" id="levelModal" onclick="if(event.target===this) closeModal()">
+    <div class="liquid-glass modal-box">
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
 <script>
-const L=[
-  {n:"The Golden",c:"BoBoBoBoBoBoBo",id:"60978746",v:"Wonderfullll",r:[{p:"Wonderfullll",pc:"100%",d:"Mobile + MagKey",u:"https://youtube.com"}]},
-  {n:"Nine Circles",c:"Zobros",id:"4284013",v:"Friend",r:[{p:"Friend",pc:"100%",d:"Mobile",u:"https://youtube.com"}]}
-];
-const HOOK="";
-const pts=i=>+(1000/Math.pow(i,0.35)).toFixed(2);
-function draw(){
-  const s=document.getElementById("q").value.toLowerCase(),b=document.getElementById("box");b.innerHTML="";
-  L.forEach((x,i)=>{
-    if(!x.n.toLowerCase().includes(s)&&!x.r.some(z=>z.p.toLowerCase().includes(s)))return;
-    const d=document.createElement("div");d.className="card";d.onclick=()=>d.classList.toggle("open");
-    d.innerHTML='<div class="row"><div class="rk '+(i==0?'g':'')+'">#'+(i+1)+'</div><div class="inf"><div class="ttl">'+x.n+'</div><div class="sub">by '+x.c+' • 1st: '+x.v+'</div></div><div class="pts">'+pts(i+1)+' pts</div></div><div class="vic">'+x.r.map(z=>'<div><b>'+z.p+'</b> ('+z.pc+', '+z.d+') — <a href="'+z.u+'" target="_blank" style="color:var(--acc)">Видео</a></div>').join("")+'</div>';
-    b.appendChild(d);
-  });
+    // БАЗА УРОВНЕЙ (Просто добавляй новые объекты в этот список!)
+    const levels = [
+        {
+            rank: 1,
+            name: "The Golden",
+            creator: "BoBoBoBoBoBoBo",
+            verifier: "nSwish",
+            points: 350,
+            thumb: "https://youtube.com",
+            records: [
+                { player: "wonderfullll", percent: 100, hz: "360 FPS", link: "https://youtube.com" }
+            ]
+        },
+        {
+            rank: 2,
+            name: "Bloodbath",
+            creator: "Riot & more",
+            verifier: "Riot",
+            points: 150,
+            thumb: "https://youtube.com",
+            records: [
+  Рекорды игроков:
+${recsHtml}
+`;
+document.getElementById('levelModal').classList.add('open');
 }
-function drawLb(){
-  const m={};L.forEach((x,i)=>{const p=pts(i+1);x.r.forEach(z=>{if(!m[z.p])m[z.p]={p:0,h:x.n};m[z.p].p+=p;});});
-  document.getElementById("lbbox").innerHTML=Object.entries(m).sort((a,b)=>b[1].p-a[1].p).map(([k,v],i)=>'<div class="card row"><div class="rk '+(i==0?'g':'')+'">#'+(i+1)+'</div><div class="inf"><div class="ttl">'+k+'</div><div class="sub">Хардест: '+v.h+'</div></div><div class="pts">'+v.p.toFixed(2)+' pts</div></div>').join("");
+function closeModal() { document.getElementById('levelModal').classList.remove('open'); }
+// Переключение вкладок
+function switchTab(tabName, btn) {
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+document.getElementById('tab-' + tabName).classList.add('active');
+btn.classList.add('active');
 }
-function go(t,b){
-  document.querySelectorAll("nav .tab").forEach(x=>x.classList.remove("on"));if(b)b.classList.add("on");
-  ["list","lb","sub","set"].forEach(x=>document.getElementById("p-"+x).classList.toggle("hide",x!==t));
-  if(t==="lb")drawLb();
+// Темы
+const themes = {
+gold: { bg: '#0b0d12', accent: '#ffaa00', orb1: 'rgba(255, 170, 0, 0.22)', orb2: 'rgba(230, 57, 70, 0.18)' },
+alania: { bg: '#120b0d', accent: '#ff4d5a', orb1: 'rgba(255, 255, 255, 0.18)', orb2: 'rgba(230, 40, 50, 0.28)' },
+neon: { bg: '#070913', accent: '#00f5d4', orb1: 'rgba(0, 245, 212, 0.22)', orb2: 'rgba(138, 43, 226, 0.25)' }
+};
+function setTheme(name) {
+const t = themes[name];
+if (!t) return;
+document.documentElement.style.setProperty('--bg', t.bg);
+document.documentElement.style.setProperty('--accent', t.accent);
+document.documentElement.style.setProperty('--orb1', t.orb1);
+document.documentElement.style.setProperty('--orb2', t.orb2);
+localStorage.setItem('ossetia_theme', name);
 }
-function thm(t){document.body.className=t;localStorage.setItem("t",t);}
-function col(c){document.documentElement.style.setProperty("--acc",c);localStorage.setItem("c",c);}
-async function send(e){
-  e.preventDefault();const st=document.getElementById("st");
-  if(!HOOK){st.textContent="Добавь HOOK в код сайта!";return;}
-  await fetch(HOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:"🏆 "+f1.value+" ("+f2.value+") — "+f3.value+" "+f4.value+" ["+f5.value+"] "+f6.value})});
-  st.textContent="Отправлено!";e.target.reset();
+function setCustomAccent(hex) {
+document.documentElement.style.setProperty('--accent', hex);
+document.documentElement.style.setProperty('--orb1', hex + '38');
+localStorage.setItem('ossetia_accent', hex);
 }
-thm(localStorage.getItem("t")||"");col(localStorage.getItem("c")||"#a855f7");draw();
-</script>
-</body>
-  </html>
-        
+const savedTheme = localStorage.getItem('ossetia_theme');
+if (savedTheme) setTheme(savedTheme);
+const savedAccent = localStorage.getItem('ossetia_accent');
+if (savedAccent) setCustomAccent(savedAccent);
