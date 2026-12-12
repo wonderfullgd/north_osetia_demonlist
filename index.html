@@ -252,22 +252,21 @@ function fromHex(v) {
     }
 }
 
- applyHex(hex) {
-     function applyHex(hex) {
+function applyHex(hex) {
     document.documentElement.style.setProperty('--acc', hex);
     document.documentElement.style.setProperty('--o1', hex + '55');
     document.documentElement.style.setProperty('--o2', hex + '38');
-     }
-     
-     
+}
+
 function sendRec() {
     const n = document.getElementById('s-nick').value;
     const l = document.getElementById('s-lvl').value;
     const v = document.getElementById('s-vid').value;
     if (!n || !l) return alert('Впиши ник и уровень!');
-    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень' + l + ', Видео: ' + (v || 'Без видео'));
+    const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
     window.location.href = 'tg://resolve?domain=experrent&text=' + txt;
 }
+
 draw();
 drawLb();
 </script>
