@@ -54,8 +54,22 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .row { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; margin-bottom: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 14px 0 18px; }
 .tbtn { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; }
-@keyframes hardShake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-10px, 8px); } 50% { transform: translate(10px, -8px); } 75% { transform: translate(-8px, -8px); } }
-.shake { animation: hardShake 0.14s infinite; }
+@keyframes popIn {
+    0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.card {
+    animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+.card.tap { transform: scale(0.95) !important; }
+nav button, .t-pill, .tbtn, .c-btn {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease !important;
+}
+nav button:active, .t-pill:active, .tbtn:active, .c-btn:active {
+    transform: scale(0.9) !important;
+}
+    
 </style>
 </head>
 <body>
@@ -124,7 +138,7 @@ function draw() {
     const s = document.getElementById('q').value.toLowerCase();
     const box = document.getElementById('lbox');
     box.innerHTML = '';
-    data.forEach(l => {
+    data.forEach((l, i) => {
         const first = l.recs[0] ? l.recs[0].user : 'Нет';
         if (!l.name.toLowerCase().includes(s) && !first.toLowerCase().includes(s)) return;
         const pic = l.img ? '<img class="thumb" src="' + l.img + '">' : '';
@@ -132,7 +146,10 @@ function draw() {
         l.recs.forEach(r => { rList += '<div class="ritem"><b>' + r.user + '</b><span>' + r.pct + '% • ' + r.hz + '</span></div>'; });
         const card = document.createElement('div');
         card.className = 'glass card';
-        card.setAttribute('onclick', "this.classList.toggle('open')");
+        card.style.animationDelay = (i * 0.09) + 's';
+        card.ontouchstart = card.onmousedown = () => card.classList.add('tap');
+        card.ontouchend = card.onmouseup = card.onmouseleave = () => card.classList.remove('tap');
+        card.onclick = () => card.classList.toggle('open');
         card.innerHTML =
             '<div class="card-top">' +
                 pic +
@@ -148,6 +165,7 @@ function draw() {
         box.appendChild(card);
     });
 }
+    
 
 function drawLb() {
     const sc = {};
