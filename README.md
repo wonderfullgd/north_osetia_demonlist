@@ -3,7 +3,7 @@
   <h1>🏔️ ALANIA DEMONLIST</h1>
   <p><b>Официальный локальный демонлист Geometry Dash Республики Северная Осетия — Алания</b></p>
   <p><i>Версия: RELEASE 1miku.0.0</i></p>
-  <a href="https://github.io"><b>🌐 Открыть сайт демонлиста ↗</b></a>
+  <a href="https://wonderfullgd.github.io/north_osetia_demonlist/"><b>🌐 Открыть сайт демонлиста ↗</b></a>
 </div>
 
 ---
