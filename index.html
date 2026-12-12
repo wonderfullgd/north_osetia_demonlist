@@ -258,6 +258,75 @@ function th(k) {
     document.documentElement.style.setProperty('--bg', b);
     document.documentElement.style.setProperty('--acc', a);
     document.documentElement.style.setProperty('--o1', o1);
+ function drawLb() {
+    const players = {};
+    data.forEach(l => {
+        l.recs.forEach(r => {
+            if (r.pct === 100) {
+                if (!players[r.user]) players[r.user] = { pts: 0, wins: [] };
+                players[r.user].pts += l.pts;
+                players[r.user].wins.push({ rank: l.rank, name: l.name, pts: l.pts, hz: r.hz });
+            }
+        });
+    });
+
+    const box = document.getElementById('pbox');
+    box.innerHTML = '';
+
+    Object.entries(players).sort((a, b) => b[1].pts - a[1].pts).forEach(([u, info], i) => {
+        info.wins.sort((a, b) => a.rank - b.rank);
+        const hardest = info.wins[0];
+
+        let badges = '';
+        if (u === 'Wonderfullll') badges += '<span class="badge gold">👑 Создатель</span>';
+        if (i === 0) badges += '<span class="badge gold">🥇 Топ-1</span>';
+        if (info.wins.length >= 3) badges += '<span class="badge">🔥 Гринд-машина</span>';
+
+        let winsHtml = '';
+        info.wins.forEach(w => {
+            winsHtml += '<div class="ritem"><span><b style="color:var(--gold);margin-right:6px;">#' + w.rank + '</b>' + w.name + '</span><span>' + w.hz + ' • ' + w.pts + ' pts</span></div>';
+        });
+
+        const card = document.createElement('div');
+        card.className = 'glass card';
+        card.style.animationDelay = (i * 0.09) + 's';
+        card.ontouchstart = card.onmousedown = () => card.classList.add('tap');
+        card.ontouchend = card.onmouseup = card.onmouseleave = () => card.classList.remove('tap');
+        card.onclick = () => card.classList.toggle('open');
+
+        card.innerHTML =
+            '<div class="card-top">' +
+                '<div class="rk">#' + (i + 1) + '</div>' +
+                '<div class="inf"><div class="nm">' + u + badges + '</div><div class="sb">Пройдено: ' + info.wins.length + ' • Хардест: ' + hardest.name + '</div></div>' +
+                '<div class="pt">' + Number(info.pts.toFixed(2)) + ' pts</div>' +
+            '</div>' +
+            '<div class="details">' +
+                '<div class="hardest-box">🏆 <b>Хардест:</b> #' + hardest.rank + ' ' + hardest.name + ' (' + hardest.hz + ')</div>' +
+                '<div style="font-size:0.8rem;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:4px;">Все победы игрока:</div>' +
+                winsHtml +
+            '</div>';
+        box.appendChild(card);
+    });
+}
+
+function go(id, b) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
+    document.getElementById('t-' + id).classList.add('act');
+    if (b) b.classList.add('act');
+}
+
+const ths = {
+    purp: ['#08090d', '#a855f7', 'rgba(168,85,247,0.35)', 'rgba(255,170,0,0.25)'],
+    alan: ['#11090b', '#ef4444', 'rgba(255,255,255,0.22)', 'rgba(239,68,68,0.35)'],
+    gold: ['#0b0c10', '#ffaa00', 'rgba(255,170,0,0.3)', 'rgba(234,88,12,0.22)']
+};
+let seq = [];
+function th(k) {
+    const [b, a, o1, o2] = ths[k];
+    document.documentElement.style.setProperty('--bg', b);
+    document.documentElement.style.setProperty('--acc', a);
+    document.documentElement.style.setProperty('--o1', o1);
     document.documentElement.style.setProperty('--o2', o2);
     localStorage.setItem('alania_preset', k);
     localStorage.removeItem('alania_color');
