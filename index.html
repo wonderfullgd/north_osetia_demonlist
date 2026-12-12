@@ -44,6 +44,10 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .mbox { width: 100%; max-width: 450px; padding: 22px; position: relative; }
 .xbtn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: #fff; font-weight: 800; cursor: pointer; }
 .ritem { display: flex; justify-content: space-between; padding: 10px 14px; margin-top: 8px; background: rgba(255,255,255,0.07); border-radius: 14px; font-size: 0.88rem; }
+@keyframes hardShake { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 20% { transform: translate(-12px, 8px) rotate(-1.5deg); } 40% { transform: translate(12px, -8px) rotate(1.5deg); } 60% { transform: translate(-10px, -10px) rotate(-1deg); } 80% { transform: translate(10px, 10px) rotate(1deg); } }
+.shake { animation: hardShake 0.15s infinite; }
+#scare-overlay { position: fixed; inset: 0; background: #1a0000 url('screamer.jpg') center/cover no-repeat; z-index: 9999; display: none; filter: contrast(140%) saturate(150%); }
+#scare-overlay.show { display: block; animation: hardShake 0.12s infinite; }
 </style>
 </head>
 <body>
@@ -93,6 +97,7 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
         <div id="mbody"></div>
     </div>
 </div>
+<div id="scare-overlay" onclick="this.classList.remove('show'); document.body.classList.remove('shake');"></div>
 <script>
 const data = [
     { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
@@ -141,12 +146,21 @@ const ths = {
     alan: ['#11090b', '#ef4444', 'rgba(255,255,255,0.22)', 'rgba(239,68,68,0.35)'],
     gold: ['#0b0c10', '#ffaa00', 'rgba(255,170,0,0.3)', 'rgba(234,88,12,0.22)']
 };
+let seq = [];
+const code = ['purp', 'purp', 'alan', 'alan', 'gold', 'gold'];
 function th(k) {
     const [b, a, o1, o2] = ths[k];
     document.documentElement.style.setProperty('--bg', b);
     document.documentElement.style.setProperty('--acc', a);
     document.documentElement.style.setProperty('--o1', o1);
     document.documentElement.style.setProperty('--o2', o2);
+    seq.push(k);
+    if (seq.length > 6) seq.shift();
+    if (seq.join(',') === code.join(',')) {
+        seq = [];
+        document.body.classList.add('shake');
+        setTimeout(() => { document.getElementById('scare-overlay').classList.add('show'); }, 400);
+    }
 }
 function col(v) {
     document.documentElement.style.setProperty('--acc', v);
@@ -164,4 +178,5 @@ draw();
 drawLb();
 </script>
 </body>
-</html>
+    </html>
+    
