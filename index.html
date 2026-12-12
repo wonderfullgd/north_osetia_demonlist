@@ -42,8 +42,7 @@ nav button:active { transform: scale(0.93); }
 .tab { display: none; animation: up 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .tab.act { display: block; }
 @keyframes up { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-.card {
+    .card {
     position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 16px 18px; margin-bottom: 14px; cursor: pointer;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
@@ -123,7 +122,7 @@ nav button:active { transform: scale(0.93); }
         <div id="mbody"></div>
     </div>
 </div>
-<script>
+                            <script>
 const data = [
     { rank: 1, name: "The Golden", creator: "BoBoBoBoBoBoBo", pts: 1000, recs: [{ user: "Wonderfullll", pct: 100, hz: "360 FPS" }] },
     { rank: 2, name: "Nine Circles", creator: "Zobros", pts: 784.58, recs: [{ user: "flipchartYT", pct: 100, hz: "240 FPS" }] }
@@ -192,7 +191,8 @@ function sendRec() {
     const v = document.getElementById('s-vid').value;
     if (!n || !l) return alert('Впиши ник и уровень!');
     const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео'));
-    window.open('https://t.me' + txt, '_blank');
+    const tg = 'https://' + 't.me/experrent?text=' + txt;
+    window.open(tg, '_blank');
 }
 draw();
 drawLb();
