@@ -3,14 +3,13 @@
 <head>
 <meta name="description" content="Alania Demonlist — официальный демон-лист по Geometry Dash Республики Северная Осетия — Алания. Топ игроков, сложнейшие пройденные демоны и отправка рекордов.">
 <meta name="keywords" content="Alania Demonlist, демон лист Северная Осетия, демон лист Алания, Geometry Dash Владикавказ, GD топ игроков Осетия, north osetia demonlist">
-    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALANIA DEMONLIST</title>
-    <link rel="icon" type="image/png" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#08090d">
-    
+
 <style>
 :root { --bg: #08090d; --acc: #a855f7; --gold: #ffaa00; --o1: rgba(168,85,247,0.35); --o2: rgba(255,170,0,0.25); }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -20,28 +19,79 @@ body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden
 .o1 { width: 320px; height: 320px; background: var(--o1); top: -40px; left: -50px; }
 .o2 { width: 360px; height: 360px; background: var(--o2); bottom: -60px; right: -50px; animation-delay: -5s; }
 @keyframes fl { to { transform: translate(45px, 55px) scale(1.2); } }
-.glass { background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.09)); backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 10px 32px rgba(0,0,0,0.45), inset 0 1px 1.5px rgba(255,255,255,0.5); border-radius: 22px; }
+
+/* ЖИДКОЕ СТЕКЛО (LIQUID GLASS) */
+.glass {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.12) 100%);
+    backdrop-filter: url(#liquid-glass) blur(9px) saturate(210%) contrast(108%);
+    -webkit-backdrop-filter: blur(18px) saturate(210%) contrast(108%);
+    border: 1px solid rgba(255,255,255,0.32);
+    border-top-color: rgba(255,255,255,0.58);
+    border-left-color: rgba(255,255,255,0.45);
+    border-bottom-color: rgba(255,255,255,0.14);
+    box-shadow:
+        0 14px 36px rgba(0,0,0,0.5),
+        inset 0 2px 3px rgba(255,255,255,0.65),
+        inset 0 -3px 8px rgba(0,0,0,0.35),
+        inset 0 0 22px rgba(255,255,255,0.08);
+    border-radius: 24px;
+}
+
 .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 60px; font-size: 16px; position: relative; z-index: 1; }
 header { padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transform-style: preserve-3d; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
 .brand { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
 .brand span { color: var(--acc); }
-.t-pill { flex-shrink: 0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 8px 13px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
-.t-pill.act { background: var(--acc); border-color: rgba(255,255,255,0.45); box-shadow: 0 4px 14px var(--o1); }
+    .t-pill {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+    backdrop-filter: url(#liquid-glass) blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-top-color: rgba(255,255,255,0.6);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3), inset 0 1.5px 2px rgba(255,255,255,0.55), inset 0 -2px 4px rgba(0,0,0,0.25);
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.t-pill.act { background: var(--acc); border-color: rgba(255,255,255,0.65); box-shadow: 0 4px 16px var(--o1), inset 0 1.5px 2px rgba(255,255,255,0.6); }
+
 nav { display: flex; gap: 8px; margin-bottom: 16px; }
-nav button { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; padding: 10px 8px; border-radius: 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transform-style: preserve-3d; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease; }
-nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); box-shadow: 0 4px 16px var(--o1); }
+nav button {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03));
+    backdrop-filter: url(#liquid-glass) blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-top-color: rgba(255,255,255,0.55);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1.5px 2px rgba(255,255,255,0.5), inset 0 -2px 5px rgba(0,0,0,0.25);
+    color: #fff;
+    padding: 10px 8px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.6); box-shadow: 0 6px 18px var(--o1), inset 0 1.5px 2px rgba(255,255,255,0.6); }
+
 .t-pill:active, .tbtn:active, .c-btn:active { transform: scale(0.92); }
 .search { width: 100%; padding: 13px 16px; margin-bottom: 18px; color: #fff; font-size: 0.9rem; outline: none; }
 .tab { display: none; animation: up 0.35s ease; }
 .tab.act { display: block; }
 @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes popIn { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    .card { padding: 14px 16px; margin-bottom: 14px; cursor: pointer; animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; }
+.card { padding: 14px 16px; margin-bottom: 14px; cursor: pointer; animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease; }
 .card.tap { transform: scale(0.95); }
 .card.open { border-color: var(--acc); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
-.av-pic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
+.thumb { width: 88px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.3); }
+.av-pic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; overflow: hidden; }
 .av-pic img { width: 100%; height: 100%; object-fit: cover; }
 .rk { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 32px; }
 .inf { flex: 1; min-width: 0; }
@@ -49,13 +99,24 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 .sb { font-size: 0.76rem; color: rgba(255,255,255,0.65); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pt { font-size: 0.88rem; font-weight: 800; color: var(--acc); white-space: nowrap; }
 .details { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-top 0.3s ease; }
-.card.open .details { max-height: 550px; opacity: 1; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); }
+.card.open .details { max-height: 550px; opacity: 1; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.18); }
 .id-box { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 0.85rem; }
-.c-btn { background: var(--acc); border: none; color: #fff; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+.c-btn { background: var(--acc); border: 1px solid rgba(255,255,255,0.4); box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.5); color: #fff; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
 .ritem { display: flex; justify-content: space-between; padding: 9px 12px; margin-top: 6px; background: rgba(255,255,255,0.06); border-radius: 12px; font-size: 0.85rem; }
 .box { padding: 20px; margin-bottom: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 14px 0 18px; }
-.tbtn { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.tbtn {
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-top-color: rgba(255,255,255,0.55);
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.04));
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), inset 0 -2px 4px rgba(0,0,0,0.25);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
 .badge { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); margin-left: 6px; vertical-align: middle; }
 .badge.gold { background: rgba(255, 170, 0, 0.2); border-color: rgba(255, 170, 0, 0.5); color: var(--gold); }
 .hardest-box { background: linear-gradient(135deg, rgba(255,170,0,0.15), rgba(255,255,255,0.04)); border: 1px solid rgba(255,170,0,0.35); padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 0.85rem; }
@@ -66,17 +127,29 @@ nav button.act { background: var(--acc); border-color: rgba(255,255,255,0.4); bo
 #miku-bg { position: fixed; right: -15px; bottom: 0; height: 74vh; max-height: 540px; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(30px); transition: opacity 0.45s ease, transform 0.45s ease; filter: drop-shadow(0 0 25px rgba(57, 197, 187, 0.45)); animation: mikuSway 5s ease-in-out infinite alternate; }
 #miku-bg.show { opacity: 0.42; transform: translateX(0); }
 @keyframes mikuSway { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-10px) rotate(1.5deg); } }
+
 body.perf .orbs, body.perf .cat-jump, body.perf #miku-bg { display: none !important; }
-body.perf .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(22, 24, 34, 0.92) !important; box-shadow: none !important; }
+body.perf .glass, body.perf nav button, body.perf .t-pill { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(22, 24, 34, 0.92) !important; box-shadow: none !important; }
 body.perf .card { animation: none !important; }
 </style>
 </head>
 <body>
+<!-- SVG-фильтр оптического преломления для жидкого стекла -->
+<svg width="0" height="0" style="position:fixed;pointer-events:none;" aria-hidden="true">
+    <defs>
+        <filter id="liquid-glass" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </defs>
+</svg>
+
 <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
 <img id="miku-bg" src="miku.png" onerror="this.onerror=null;this.src='https://wikimedia.org';">
 <div class="wrap">
     <header class="glass" id="top-hdr">
-        <div class="brand">ALANIA <span>DEMONLIST</span> <span style="font-size:0.62rem;background:rgba(255,255,255,0.12);padding:3px 7px;border-radius:8px;vertical-align:middle;color:#fff;">RELEASE 1miku.0.0</span></div>
+        <div class="brand">ALANIA <span>DEMONLIST</span> <span style="font-size:0.62rem;background:rgba(255,255,255,0.12);padding:3px 7px;border-radius:8px;vertical-align:middle;color:#fff;">RELEASE 1miku.5.1</span></div>
         <button class="t-pill" id="bset" onclick="go('set', this)">⚙ Настройки</button>
     </header>
     <nav>
@@ -99,7 +172,8 @@ body.perf .card { animation: none !important; }
             <button class="tbtn" style="width:100%;background:var(--acc);" onclick="sendRec()">Отправить в Telegram ↗</button>
         </div>
     </div>
-    <div id="t-set" class="tab">
+
+        <div id="t-set" class="tab">
         <div class="glass box">
             <h3>Мой профиль</h3>
             <p style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin:4px 0 12px;">Укажи ник из GD и загрузи аватарку из галереи — она появится в топе игроков.</p>
@@ -112,12 +186,12 @@ body.perf .card { animation: none !important; }
                 </label>
                 <button class="tbtn" onclick="clearAv()" style="padding:12px 14px;" title="Удалить фото">✕</button>
             </div>
-    </div>
-            <div class="glass box" style="display:flex;flex-direction:column;gap:14px;">
+        </div>
+        <div class="glass box" style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
                 <div>
                     <div style="font-weight:800;font-size:0.95rem;">⚡ Режим производительности</div>
-                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.65);margin-top:2px;">Убирает свечения и размытие для плавности</div>
+                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.65);margin-top:2px;">Убирает свечения и жидкое стекло для плавности</div>
                 </div>
                 <button class="tbtn" id="perf-btn" onclick="togglePerf()" style="min-width:95px;">Выкл</button>
             </div>
@@ -161,10 +235,10 @@ body.perf .card { animation: none !important; }
     <img src="screamer.png" style="width:100vw;height:100vh;object-fit:cover;">
 </div>
 <script>
-    const data = [
+const data = [
     { rank: 1, name: "The Golden", id: "60978746", creator: "BoBoBoBoBoBoBo", pts: 1000, img: "thegoldenThumb.png", recs: [{ user: "Wonderfullll", pct: 100, hz: "120 FPS + CBF" }] },
-    { rank: 2, name: "Sweater Weather", id: "66611134", creator: "velyn", pts: 880, img: "sw.png", recs: [{ user: "Mazzyyyk",pct: 100, hz: "60 FPS" }] },
-    { rank: 3, name: "Lmao",id: "79075904",creator: "MazZedy",pts: 721.24, img: "Lmao.png", recs:[{ user: "Meyokigd", pct: 100, hz: "60 FPS" }] },
+    { rank: 2, name: "Sweater Weather", id: "66611134", creator: "velyn", pts: 880, img: "sw.png", recs: [{ user: "Mazzyyyk", pct: 100, hz: "60 FPS" }] },
+    { rank: 3, name: "Lmao", id: "79075904", creator: "MazZedy", pts: 721.24, img: "Lmao.png", recs: [{ user: "Meyokigd", pct: 100, hz: "60 FPS" }] },
     { rank: 4, name: "Nine Circles", id: "4284013", creator: "Zobros", pts: 684.58, img: "nc.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
     { rank: 5, name: "The Nightmare", id: "13519", creator: "Jax", pts: 520, img: "tn.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
     { rank: 6, name: "Platinum Adventure", id: "5904109", creator: "Jerry Bronze V", pts: 480, img: "pa.png", recs: [{ user: "flipchartYT", pct: 100, hz: "60 FPS" }] },
@@ -195,7 +269,7 @@ function add3d(el, rx, ry) {
     const reset = () => { el.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale(1)'; };
     el.addEventListener('touchstart', tilt, { passive: true });
     el.addEventListener('touchmove', tilt, { passive: true });
-    el.addEventListener('touchend', reset);
+        el.addEventListener('touchend', reset);
     el.addEventListener('mousedown', tilt);
     el.addEventListener('mouseup', reset);
     el.addEventListener('mouseleave', reset);
@@ -208,7 +282,7 @@ function updateMiku() {
     const img = document.getElementById('miku-bg');
     const b = document.getElementById('miku-btn');
     if (img) img.classList.toggle('show', mikuOn);
-    if (b) { b.innerText = mikuOn ? 'Вкл 🎤' : 'Выкл'; b.style.background = mikuOn ? '#39c5bb' : 'rgba(255,255,255,0.08)'; }
+    if (b) { b.innerText = mikuOn ? 'Вкл 🎤' : 'Выкл'; b.style.background = mikuOn ? '#39c5bb' : ''; }
 }
 function toggleMiku() { mikuOn = !mikuOn; localStorage.setItem('alania_miku', mikuOn ? '1' : '0'); updateMiku(); }
 
@@ -218,7 +292,7 @@ function updateCatsBtn() {
     const b = document.getElementById('cats-btn');
     if (!b) return;
     b.innerText = catsOn ? 'Вкл 🐱' : 'Выкл';
-    b.style.background = catsOn ? 'var(--acc)' : 'rgba(255,255,255,0.08)';
+    b.style.background = catsOn ? 'var(--acc)' : '';
 }
 function toggleCats() { catsOn = !catsOn; localStorage.setItem('alania_cats', catsOn ? '1' : '0'); updateCatsBtn(); if (catsOn) spawnCat(); }
 function spawnCat() {
@@ -231,7 +305,8 @@ function spawnCat() {
     setTimeout(() => c.remove(), 1600);
 }
 setInterval(() => { if (Math.random() > 0.35) spawnCat(); }, 3200);
-    let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","img":""}');
+
+let prof = JSON.parse(localStorage.getItem('alania_prof') || '{"nick":"","img":""}');
 function initProf() {
     document.getElementById('p-nick').value = prof.nick || '';
     if (prof.nick) document.getElementById('s-nick').value = prof.nick;
@@ -257,7 +332,7 @@ function uploadAv(input) {
 function clearAv() { prof.img = ''; saveProf(); }
 
 function togglePerf() { const on = document.body.classList.toggle('perf'); localStorage.setItem('alania_perf', on ? '1' : '0'); updatePerfBtn(on); }
-function updatePerfBtn(on) { const b = document.getElementById('perf-btn'); if (!b) return; b.innerText = on ? 'Вкл ⚡' : 'Выкл'; b.style.background = on ? 'var(--acc)' : 'rgba(255,255,255,0.08)'; }
+function updatePerfBtn(on) { const b = document.getElementById('perf-btn'); if (!b) return; b.innerText = on ? 'Вкл ⚡' : 'Выкл'; b.style.background = on ? 'var(--acc)' : ''; }
 
 function draw() {
     const s = document.getElementById('q').value.toLowerCase(); const box = document.getElementById('lbox'); box.innerHTML = '';
@@ -308,16 +383,14 @@ function th(k) {
 }
 function fromRgb() { const r = +document.getElementById('r-sl').value, g = +document.getElementById('g-sl').value, b = +document.getElementById('b-sl').value; document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b; const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join(''); document.getElementById('hex-in').value = hex; applyHex(hex); }
 function fromHex(v) { if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9A-Fa-f]{6}$/.test(v)) { const r = parseInt(v.slice(1, 3), 16), g = parseInt(v.slice(3, 5), 16), b = parseInt(v.slice(5, 7), 16); document.getElementById('r-sl').value = r; document.getElementById('g-sl').value = g; document.getElementById('b-sl').value = b; document.getElementById('r-v').innerText = r; document.getElementById('g-v').innerText = g; document.getElementById('b-v').innerText = b; applyHex(v); } }
-function applyHex(hex) { document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38'); localStorage.setItem('alania_color', hex); }
+    function applyHex(hex) { document.documentElement.style.setProperty('--acc', hex); document.documentElement.style.setProperty('--o1', hex + '55'); document.documentElement.style.setProperty('--o2', hex + '38'); localStorage.setItem('alania_color', hex); }
 function sendRec() { const n = document.getElementById('s-nick').value, l = document.getElementById('s-lvl').value, v = document.getElementById('s-vid').value; if (!n || !l) return alert('Впиши ник и уровень!'); const txt = encodeURIComponent('Заявка в Alania Demonlist: Игрок ' + n + ', Уровень ' + l + ', Видео: ' + (v || 'Без видео')); window.location.href = 'tg://resolve?domain=experrent&text=' + txt; }
-
 if (localStorage.getItem('alania_perf') === '1') { document.body.classList.add('perf'); updatePerfBtn(true); }
 updateCatsBtn(); updateMiku();
 const savedColor = localStorage.getItem('alania_color'), savedPreset = localStorage.getItem('alania_preset');
 if (savedColor) { document.getElementById('hex-in').value = savedColor; fromHex(savedColor); }
 else if (savedPreset && ths[savedPreset]) { const [b, a, o1, o2] = ths[savedPreset]; document.documentElement.style.setProperty('--bg', b); document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--o1', o1); document.documentElement.style.setProperty('--o2', o2); }
-
 initProf(); draw(); drawLb(); setTimeout(spawnCat, 800);
-</script>
+    </script>
 </body>
 </html>
